@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { formatTaka, placeOrder, saveCheckoutLead } from "@/lib/store";
 
-// Bangladeshi mobile: 11 digits starting 01.
+
 const MOBILE_PATTERN = /^01\d{9}$/;
 
 const field = "mt-1 w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#f15a24]";

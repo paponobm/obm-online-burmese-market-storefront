@@ -17,7 +17,7 @@ export function AddToCart({ product }: { product: PublicProduct }) {
         productId: product.productId,
         slug: product.slug,
         name: product.name,
-        image: product.images[0] ?? null,
+        image: product.thumbnailUrl,
         price: product.price,
       },
       quantity,

@@ -18,9 +18,9 @@ export function ProductCard({ product }: { product: PublicProduct }) {
         </span>
       )}
       <div className="aspect-square bg-gray-100">
-        {product.images[0] ? (
+        {product.thumbnailUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded product image
-          <img src={product.images[0]} alt={product.name} className="h-full w-full object-cover" />
+          <img src={product.thumbnailUrl} alt={product.name} className="h-full w-full object-cover" />
         ) : (
           <div className="flex h-full items-center justify-center text-4xl text-gray-300">
             {product.name.charAt(0)}

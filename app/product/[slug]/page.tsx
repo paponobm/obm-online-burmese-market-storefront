@@ -10,13 +10,30 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
   return (
     <div className="grid gap-8 md:grid-cols-2">
-      <div className="overflow-hidden rounded-lg bg-white">
-        {product.images[0] ? (
-          // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded product image
-          <img src={product.images[0]} alt={product.name} className="w-full object-contain" />
-        ) : (
-          <div className="flex aspect-square items-center justify-center text-6xl text-gray-300">
-            {product.name.charAt(0)}
+      <div>
+        <div className="overflow-hidden rounded-lg bg-white">
+          {product.thumbnailUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded product image
+            <img src={product.thumbnailUrl} alt={product.name} className="w-full object-contain" />
+          ) : (
+            <div className="flex aspect-square items-center justify-center text-6xl text-gray-300">
+              {product.name.charAt(0)}
+            </div>
+          )}
+        </div>
+        {product.images.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {product.images.map((url) => (
+              <div
+                key={url}
+                className={`h-16 w-16 overflow-hidden rounded-md border-2 bg-white ${
+                  url === product.thumbnailUrl ? "border-[#f15a24]" : "border-transparent"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded product image */}
+                <img src={url} alt={product.name} className="h-full w-full object-cover" />
+              </div>
+            ))}
           </div>
         )}
       </div>

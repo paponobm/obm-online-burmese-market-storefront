@@ -12,6 +12,10 @@ export interface PublicProduct {
   price: number;
   compareAtPrice: number | null;
   isFeatured: boolean;
+  // The single cover image — listing cards, cart, and the main product
+  // image all use this. Falls back to images[0] on the backend, so it can
+  // still be null if the product has no images at all.
+  thumbnailUrl: string | null;
   images: string[];
   category: { id: string; name: string } | null;
   brand: { id: string; name: string } | null;
@@ -97,5 +101,5 @@ export async function saveCheckoutLead(payload: {
 }
 
 export function formatTaka(value: number): string {
-  return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value)}৳`;
+  return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value)}৳`;
 }

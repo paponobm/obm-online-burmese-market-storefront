@@ -17,22 +17,20 @@ export function FlashDeal({ config }: { config: FlashSaleConfig }) {
 
   return (
     <section id="flash-deal">
-      {/* Title + link share a row at every width (room enough for both).
-          The countdown wraps to its own centered row on narrow phones —
-          only from sm up is there enough space to float it centered
-          between them without overlapping either. */}
-      <div className="relative mb-6  flex flex-wrap items-center justify-between gap-y-2">
+      {/* The countdown is always its own centered row, above the title/link
+          row — kept in normal flow (not absolutely floated) so it reserves
+          real space instead of risking an overlap with whatever sits above
+          this section. */}
+      <div className="mb-3 flex justify-center">
+        {config.endsAt && <FlashCountdown endsAt={config.endsAt} />}
+      </div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-y-2">
         <h2 className="text-2xl font-bold text-ink">
           ফ্ল্যাশ <span className="text-amber">ডিল</span>
         </h2>
         <Link href="/flash-deal" className="font-semibold text-amber">
           সব অফার দেখুন →
         </Link>
-        {config.endsAt && (
-          <div className="order-3 flex w-full justify-center sm:absolute sm:left-1/2 sm:top-1/2 sm:order-none sm:w-auto sm:-translate-x-1/2 sm:-translate-y-1/2">
-            <FlashCountdown endsAt={config.endsAt} />
-          </div>
-        )}
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
         {preview.map((p) => (

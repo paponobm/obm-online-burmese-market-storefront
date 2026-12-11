@@ -3,6 +3,7 @@ import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/lib/theme";
 import { Header } from "@/components/header";
+import { TrustStrip } from "@/components/trust-strip";
 import { QuickViewModal } from "@/components/quick-view-modal";
 import { RouteTracker } from "@/components/route-tracker";
 import { getCategories, getChannelConfig, STORE_NAME } from "@/lib/store";
@@ -49,6 +50,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="flex min-h-screen flex-col bg-bg text-ink antialiased">
         <ThemeProvider>
           <CartProvider>
+            <div className="border-b border-line bg-bg py-1.5">
+              <div className="mx-auto max-w-7xl px-4 xl:px-8">
+                <TrustStrip badges={channel.trustBadges} />
+              </div>
+            </div>
             <Header channel={channel} categories={categories} />
             <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 xl:px-8">{children}</main>
             <QuickViewModal />

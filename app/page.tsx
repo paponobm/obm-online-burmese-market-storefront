@@ -1,6 +1,5 @@
 import { getCategories, getChannelConfig, getFlashSale, getProducts } from "@/lib/store";
 import { ProductCard } from "@/components/product-card";
-import { TrustStrip } from "@/components/trust-strip";
 import { HeroBanner } from "@/components/hero-banner";
 import { FlashDeal } from "@/components/flash-deal";
 import { CategoryScrollRow } from "@/components/category-scroll-row";
@@ -33,8 +32,6 @@ export default async function HomePage() {
           slides={channel.heroSlides ?? []}
         />
       )}
-
-      <TrustStrip badges={channel.trustBadges} />
 
       <section >
         {/* <div className="mb-5 flex items-baseline justify-between">

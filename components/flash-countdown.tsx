@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-function timeLeft(endsAt: string): { h: number; m: number; s: number } | null {
+function timeLeft(endsAt: string): { d: number; h: number; m: number; s: number } | null {
   const diff = new Date(endsAt).getTime() - Date.now();
   if (!Number.isFinite(diff) || diff <= 0) return null;
   const totalSeconds = Math.floor(diff / 1000);
   return {
-    h: Math.floor(totalSeconds / 3600),
+    d: Math.floor(totalSeconds / 86400),
+    h: Math.floor((totalSeconds % 86400) / 3600),
     m: Math.floor((totalSeconds % 3600) / 60),
     s: totalSeconds % 60,
   };
@@ -24,7 +25,7 @@ export function FlashCountdown({ endsAt }: { endsAt: string }) {
   // the time the client hydrates a moment later (a classic clock/countdown
   // hydration mismatch). Filling it in from useEffect, after mount, avoids
   // that entirely at the cost of one tick's delay before it first appears.
-  const [left, setLeft] = useState<{ h: number; m: number; s: number } | null>(null);
+  const [left, setLeft] = useState<{ d: number; h: number; m: number; s: number } | null>(null);
 
   useEffect(() => {
     setLeft(timeLeft(endsAt));
@@ -34,11 +35,21 @@ export function FlashCountdown({ endsAt }: { endsAt: string }) {
 
   if (!left) return null;
 
+  const units: [string, number][] = [
+    ["দিন", left.d],
+    ["ঘণ্টা", left.h],
+    ["মিনিট", left.m],
+    ["সেকেন্ড", left.s],
+  ];
+
   return (
-    <span className="flex items-center gap-0.5 text-md font-semibold text-danger font-mono">
-      <span className="rounded bg-danger px-2.5 py-0.5 text-white">{pad(left.h)}</span>:
-      <span className="rounded bg-danger px-2.5 py-0.5 text-white">{pad(left.m)}</span>:
-      <span className="rounded bg-danger px-2.5 py-0.5 text-white">{pad(left.s)}</span>
-    </span>
+    <div className="flex items-start gap-2 font-mono">
+      {units.map(([label, value]) => (
+        <div key={label} className="flex flex-col items-center gap-1">
+          <span className="rounded-md bg-danger px-3 py-1.5 text-lg font-bold text-white">{pad(value)}</span>
+          <span className="text-xs font-semibold text-danger">{label}</span>
+        </div>
+      ))}
+    </div>
   );
 }

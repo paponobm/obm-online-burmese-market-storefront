@@ -44,7 +44,7 @@ export function Header({ channel, categories }: { channel: ChannelConfig; catego
               </span>
             )}
             <span className="flex min-w-0 flex-col">
-              <span className="font-display block truncate text-lg font-bold leading-none text-amber sm:text-xl">
+              <span className="font-display block text-sm font-bold leading-tight text-amber sm:truncate sm:text-lg sm:leading-none md:text-xl">
                 {channel.name}
               </span>
               <span className="hidden truncate text-[11px] font-medium leading-tight text-muted sm:block">

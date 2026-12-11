@@ -9,8 +9,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        leaf: { DEFAULT: "var(--leaf)", deep: "var(--leaf-deep)", soft: "var(--leaf-soft)" },
+        amber: "var(--amber)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        bg: "var(--bg)",
+        surface: "var(--surface)",
+        line: "var(--line)",
+        danger: { DEFAULT: "var(--danger)", soft: "var(--danger-soft)" },
+      },
+      fontFamily: {
+        display: ["'Baloo Da 2'", "'Hind Siliguri'", "system-ui", "sans-serif"],
+        body: ["'Hind Siliguri'", "system-ui", "-apple-system", "sans-serif"],
+      },
+      borderRadius: {
+        card: "14px",
       },
     },
   },

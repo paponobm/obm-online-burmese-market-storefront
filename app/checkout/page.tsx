@@ -7,7 +7,7 @@ import { formatTaka, placeOrder, saveCheckoutLead } from "@/lib/store";
 
 const MOBILE_PATTERN = /^01\d{9}$/;
 
-const field = "mt-1 w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#f15a24]";
+const field = "mt-1 w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-amber";
 
 export default function CheckoutPage() {
   const { items, subtotal, setQuantity, remove, clear } = useCart();
@@ -96,7 +96,7 @@ export default function CheckoutPage() {
   return (
     <form onSubmit={submit} noValidate className="grid gap-6 md:grid-cols-2">
       <section className="space-y-4 rounded-lg bg-white p-6 shadow-sm">
-        <h1 className="text-center text-xl font-bold leading-snug text-gray-900">
+        <h1 className="text-center text-xl font-bold leading-snug ">
           ক্যাশ অন ডেলিভারিতে অর্ডার করতে
           <br />
           আপনার তথ্য দিন
@@ -157,7 +157,7 @@ export default function CheckoutPage() {
         <button
           type="submit"
           disabled={submitting || items.length === 0}
-          className="w-full rounded bg-[#f15a24] px-4 py-3 font-bold text-white hover:opacity-90 disabled:opacity-50"
+          className="w-full rounded bg-amber px-4 py-3 font-bold text-white hover:opacity-90 disabled:opacity-50"
         >
           {submitting ? "অর্ডার হচ্ছে…" : "আপনার অর্ডার কনফার্ম করতে ক্লিক করুন"}
         </button>

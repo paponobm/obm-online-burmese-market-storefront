@@ -1,22 +1,60 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
+import { ThemeProvider, THEME_INIT_SCRIPT } from "@/lib/theme";
 import { Header } from "@/components/header";
-import { STORE_NAME } from "@/lib/store";
+import { QuickViewModal } from "@/components/quick-view-modal";
+import { RouteTracker } from "@/components/route-tracker";
+import { getCategories, getChannelConfig, STORE_NAME } from "@/lib/store";
+import { SITE_URL } from "@/lib/seo";
+
+const DEFAULT_DESCRIPTION = `Shop at ${STORE_NAME}`;
 
 export const metadata: Metadata = {
-  title: STORE_NAME,
-  description: `Shop at ${STORE_NAME}`,
+  metadataBase: new URL(SITE_URL),
+  title: { default: STORE_NAME, template: `%s | ${STORE_NAME}` },
+  description: DEFAULT_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: STORE_NAME,
+    title: STORE_NAME,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: STORE_NAME,
+    description: DEFAULT_DESCRIPTION,
+  },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Falls back to the hardcoded name + no logo if the API is briefly
+  // unreachable — a layout-level fetch failure would otherwise take down
+  // every page, not just one route.
+  const channel = await getChannelConfig().catch(() => ({
+    name: STORE_NAME,
+    logoUrl: null,
+    heroCoupon: null,
+    heroSlides: [],
+    heroBannerEnabled: true,
+    trustBadges: [],
+  }));
+  const categories = await getCategories().catch(() => []);
+
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-gray-50 font-sans text-gray-900 antialiased">
-        <CartProvider>
-          <Header />
-          <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
-        </CartProvider>
+    <html lang="bn">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="flex min-h-screen flex-col bg-bg text-ink antialiased">
+        <ThemeProvider>
+          <CartProvider>
+            <Header channel={channel} categories={categories} />
+            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 xl:px-8">{children}</main>
+            <QuickViewModal />
+            <RouteTracker />
+          </CartProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
-// export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
- export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://obm-central-commerce-hub-backend.onrender.com";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api";
+
+  // export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://obm-central-commerce-hub-backend.onrender.com";
 export const CHANNEL_SLUG = "online-burmese-market";
 
 export const STORE_NAME = "Online Burmese Market";
@@ -23,11 +24,66 @@ export interface PublicProduct {
 }
 
 
+// getProduct (single product by slug) returns these extra SEO fields on top
+// of PublicProduct — the admin's per-channel SEO-tab override if set, else
+// the master product's own SEO-tab fields, resolved server-side. getProducts
+// (list endpoint) doesn't include these.
+export interface PublicProductDetail extends PublicProduct {
+  seoTitle: string | null;
+  seoDescription: string | null;
+  focusKeywords: string[] | null;
+}
+
 export interface PublicCategory {
   id: string;
   name: string;
   slug: string;
   parentId: string | null;
+  imageUrl: string | null;
+}
+
+// One pill in the header's scrolling trust strip (Settings → Badge &
+// Category → Trust Badges) — `icon` is a fixed key the admin picks from,
+// matched against TrustStrip's own icon set; an unrecognized key falls back
+// to a generic shield there.
+export interface TrustBadge {
+  text: string;
+  icon: string;
+}
+
+export interface HeroSlide {
+  image: string;
+  title?: string;
+  description?: string;
+  coupon?: { label: string; code: string } | null;
+}
+
+// The subset of the channel's themeConfig this storefront currently reads —
+// extend as later steps (combo, reviews, etc.) need more of it.
+export interface ChannelConfig {
+  name: string;
+  logoUrl: string | null;
+  heroCoupon: { label: string; code: string } | null;
+  heroSlides: HeroSlide[];
+  // Whole-section on/off switch (Settings → Logo & Banner) — off hides the
+  // hero banner regardless of heroSlides/heroCoupon; missing/undefined
+  // (older fetch of this type) is treated as on by the page that reads it.
+  heroBannerEnabled: boolean;
+  trustBadges: TrustBadge[];
+}
+
+export async function getChannelConfig(): Promise<ChannelConfig> {
+  return getJson<ChannelConfig>("");
+}
+
+export interface FlashSaleConfig {
+  enabled: boolean;
+  endsAt: string | null;
+  items: PublicProduct[];
+}
+
+export function getFlashSale(): Promise<FlashSaleConfig> {
+  return getJson<FlashSaleConfig>("/flash-sale");
 }
 
 export interface ProductPage {
@@ -54,16 +110,20 @@ export function getCategories() {
   return getJson<PublicCategory[]>("/categories");
 }
 
-export function getProducts(params: { featured?: boolean; limit?: number } = {}) {
+export function getProducts(
+  params: { featured?: boolean; limit?: number; page?: number; search?: string } = {},
+) {
   const qs = new URLSearchParams();
   if (params.featured !== undefined) qs.set("featured", String(params.featured));
   if (params.limit) qs.set("limit", String(params.limit));
+  if (params.page) qs.set("page", String(params.page));
+  if (params.search) qs.set("search", params.search);
   const suffix = qs.toString() ? `?${qs}` : "";
   return getJson<ProductPage>(`/products${suffix}`);
 }
 
 export function getProduct(slug: string) {
-  return getJson<PublicProduct>(`/products/${slug}`);
+  return getJson<PublicProductDetail>(`/products/${slug}`);
 }
 
 export async function placeOrder(payload: {

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { trackAddToCart } from "./track";
 
 export interface CartItem {
   productId: string;
@@ -48,7 +49,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items, loaded]);
 
   const value = useMemo<CartContextValue>(() => {
-    const add: CartContextValue["add"] = (item, quantity = 1) =>
+    const add: CartContextValue["add"] = (item, quantity = 1) => {
       setItems((rows) => {
         const existing = rows.find((r) => r.productId === item.productId);
         if (existing) {
@@ -58,6 +59,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         }
         return [...rows, { ...item, quantity }];
       });
+      trackAddToCart(window.location.pathname, item.productId);
+    };
     return {
       items,
       count: items.reduce((sum, i) => sum + i.quantity, 0),

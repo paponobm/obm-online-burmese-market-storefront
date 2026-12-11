@@ -1,27 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Same token shape as the other storefronts (obm-relief-care-bd-storefront)
+   — "leaf"/"amber" are just this design system's names for the primary and
+   accent roles, re-pointed here at Online Burmese Market's own red/orange
+   brand instead of Relief Care's green, so components can be ported between
+   storefronts without renaming any className. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --leaf: #b91c1c;
+  --leaf-deep: #7f1414;
+  --leaf-soft: #fbeaea;
+  --amber: #f15a24;
+  --bg: #faf7f5;
+  --surface: #ffffff;
+  --line: #f0dfda;
+  --ink: #241512;
+  --muted: #8a7873;
+  --danger: #c62f2f;
+  --danger-soft: #fdeaea;
+  --hero-bg: #7f1414;
+  --cta-text: #ffffff;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Deliberately NOT following OS/browser prefers-color-scheme — a first-time
+   visitor always lands in light mode regardless of their device's system
+   theme; dark only ever applies once picked explicitly via the toggle below
+   (see lib/theme.tsx), which is also what persists it in localStorage. */
+:root[data-theme="dark"] {
+  --leaf: #e35b5b;
+  --leaf-deep: #ff8a8a;
+  --leaf-soft: #3a1414;
+  --amber: #ffa23a;
+  --bg: #171010;
+  --surface: #221816;
+  --line: #3a2a28;
+  --ink: #f0e6e3;
+  --muted: #b5a09b;
+  --danger: #ff7b7b;
+  --danger-soft: #3a1414;
+  --hero-bg: #3a1414;
+  --cta-text: #000000;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.font-display {
+  font-family: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* Track is the badge list duplicated once, so -50% is exactly one
+       copy's width — the loop point is invisible. */
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 18s linear infinite;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* Renders the admin's rich-text product description (Full Description
+   editor) — minimal styling since Tailwind's base reset strips default
+   heading/list/link appearance. */
+.rich-content h2 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.rich-content p {
+  margin-bottom: 0.5rem;
+}
+.rich-content ul {
+  margin: 0.25rem 0 0.5rem 1.25rem;
+  list-style: disc;
+}
+.rich-content a {
+  color: var(--amber);
+  text-decoration: underline;
+}
+.rich-content img {
+  margin: 0.5rem 0;
+  border-radius: 0.5rem;
+  max-width: 100%;
+}
+.rich-content strong {
+  font-weight: 700;
 }

@@ -56,7 +56,7 @@ export function AddToCart({ product }: { product: PublicProduct }) {
           type="button"
           disabled={!product.inStock}
           onClick={addToCart}
-          className="flex-1 rounded bg-[#f15a24] px-6 py-3 font-bold uppercase text-white hover:opacity-90 disabled:opacity-50"
+          className="flex-1 rounded bg-amber px-6 py-3 font-bold uppercase text-white hover:opacity-90 disabled:opacity-50"
         >
           {added ? "Added to cart" : "Add to cart"}
         </button>

@@ -43,8 +43,13 @@ export function Header({ channel, categories }: { channel: ChannelConfig; catego
                 {channel.name.slice(0, 2).toUpperCase()}
               </span>
             )}
-            <span className="font-display block truncate text-lg font-bold leading-none text-amber sm:text-xl">
-              {channel.name}
+            <span className="flex min-w-0 flex-col">
+              <span className="font-display block truncate text-lg font-bold leading-none text-amber sm:text-xl">
+                {channel.name}
+              </span>
+              <span className="hidden truncate text-[11px] font-medium leading-tight text-muted sm:block">
+                দেশের সবচেয়ে বড় বার্মিজ প্ল্যাটফর্ম
+              </span>
             </span>
           </Link>
         </div>

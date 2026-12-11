@@ -39,7 +39,6 @@ export function ProductCard({ product, list }: { product: PublicProduct; list?: 
             <span className="text-xs text-muted line-through">{formatTaka(product.compareAtPrice)}</span>
           )}
         </div>
-        {!product.inStock && <span className="text-xs text-danger">Out of stock</span>}
         <div className="mt-auto pt-1">
           <MiniAddToCart product={product} />
         </div>

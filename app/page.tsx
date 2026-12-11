@@ -36,10 +36,10 @@ export default async function HomePage() {
 
       <TrustStrip badges={channel.trustBadges} />
 
-      <section>
-        <div className="mb-3 flex items-baseline justify-between">
+      <section >
+        {/* <div className="mb-5 flex items-baseline justify-between">
           <h2 className="font-bold text-2xl">ক্যাটাগরি</h2>
-        </div>
+        </div> */}
         {/* Capped to 10 — phones (grid-cols-4) show only the first 8 as 2
             rows; sm (grid-cols-5) reveals all 10 across 2 rows. lg+ switches
             to a continuously auto-sliding, click-and-drag-scrollable single

@@ -21,9 +21,9 @@ export function FlashDeal({ config }: { config: FlashSaleConfig }) {
           The countdown wraps to its own centered row on narrow phones —
           only from sm up is there enough space to float it centered
           between them without overlapping either. */}
-      <div className="relative mb-3 flex flex-wrap items-center justify-between gap-y-2">
+      <div className="relative mb-6  flex flex-wrap items-center justify-between gap-y-2">
         <h2 className="text-2xl font-bold text-ink">
-          ফ্ল্যাশ <span className="text-danger">ডিল</span>
+          ফ্ল্যাশ <span className="text-amber">ডিল</span>
         </h2>
         <Link href="/flash-deal" className="font-semibold text-amber">
           সব অফার দেখুন →

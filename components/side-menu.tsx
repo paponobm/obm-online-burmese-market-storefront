@@ -221,12 +221,12 @@ export function SideMenu({
         <div className="flex-1 overflow-y-auto px-3.5 py-3.5">
           {tab === "menu" ? (
             <div className="flex flex-col gap-3">
-              {combo && (
+              {/* {combo && (
                 <Link href="/combo" onClick={onClose} className="flex flex-col gap-0.5 rounded-xl border border-leaf bg-leaf-soft px-3.5 py-3">
                   <b className="font-display text-base text-leaf-deep">{combo.title}</b>
                   <span className="text-xs text-muted">{combo.description}</span>
                 </Link>
-              )}
+              )} */}
 
               <div className="grid grid-cols-2 gap-2">
                 <Link
@@ -277,7 +277,7 @@ export function SideMenu({
 
               <h4 className="mt-1 text-xs font-semibold tracking-wide text-muted">তথ্য ও সহায়তা</h4>
               <div className="flex flex-col">
-                <MenuRow
+                {/* <MenuRow
                   iconBg="var(--leaf-soft)"
                   iconColor="var(--amber)"
                   icon={
@@ -305,7 +305,7 @@ export function SideMenu({
                   subtitle="সমস্যা বুঝে সঠিক যত্ন"
                   href="/#health-tips"
                   onClick={onClose}
-                />
+                /> */}
                 <MenuRow
                   iconBg="var(--leaf-soft)"
                   iconColor="var(--leaf)"

@@ -134,7 +134,6 @@ export function SideMenu({
   const [tab, setTab] = useState<"menu" | "categories">("menu");
   const [copied, setCopied] = useState(false);
   const [callOpen, setCallOpen] = useState(false);
-  const combo = channel.comboBanners[0];
   const pathname = usePathname();
 
   // Link's own hash-scroll only reliably happens on a fresh navigation —

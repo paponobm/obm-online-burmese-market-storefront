@@ -59,7 +59,7 @@ export default async function HomePage() {
 
       {/* <HelpCards storeName={channel?.name ?? STORE_NAME} customerCarePhone={channel?.customerCarePhone ?? null} /> */}
 
-      <section>
+      {/* <section>
         <div className="mb-3 flex items-baseline justify-between">
           <h2 className="font-display text-2xl font-bold">
             সকল <span className="text-amber">পণ্য</span>
@@ -73,7 +73,7 @@ export default async function HomePage() {
         ) : (
           <AllProductsGrid initialItems={all.items} initialTotal={all.total} initialPage={all.page} />
         )}
-      </section>
+      </section> */}
 
       <Reviews reviews={reviews} />
 

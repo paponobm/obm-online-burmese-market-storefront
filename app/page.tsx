@@ -1,10 +1,8 @@
-import Link from "next/link";
 import {
   getCategories,
   getChannelConfig,
   getFlashSale,
   getHealthTips,
-  getProducts,
   getProductSections,
   getReviews,
 } from "@/lib/store";
@@ -12,7 +10,6 @@ import { HeroBanner } from "@/components/hero-banner";
 import { FlashDeal } from "@/components/flash-deal";
 import { ProductSections } from "@/components/product-sections";
 import { CategoryScrollRow } from "@/components/category-scroll-row";
-import { AllProductsGrid } from "@/components/all-products-grid";
 import { Reviews } from "@/components/reviews";
 import { HealthTips } from "@/components/health-tips";
 import { BrandsSection } from "@/components/brands-section";
@@ -21,10 +18,9 @@ import { RecentlyViewed } from "@/components/recently-viewed";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [categories, channel, all, flashSale, productSections, reviews, healthTips] = await Promise.all([
+  const [categories, channel, flashSale, productSections, reviews, healthTips] = await Promise.all([
     getCategories(),
     getChannelConfig().catch(() => null),
-    getProducts({ limit: 10 }),
     getFlashSale().catch(() => ({ enabled: false, endsAt: null, items: [] })),
     getProductSections().catch(() => ({ sections: [] })),
     getReviews().catch(() => []),

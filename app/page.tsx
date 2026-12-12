@@ -7,14 +7,11 @@ import {
   getProducts,
   getProductSections,
   getReviews,
-  STORE_NAME,
 } from "@/lib/store";
 import { HeroBanner } from "@/components/hero-banner";
 import { FlashDeal } from "@/components/flash-deal";
 import { ProductSections } from "@/components/product-sections";
 import { CategoryScrollRow } from "@/components/category-scroll-row";
-import { ComboBanner } from "@/components/combo-banner";
-import { HelpCards } from "@/components/help-cards";
 import { AllProductsGrid } from "@/components/all-products-grid";
 import { Reviews } from "@/components/reviews";
 import { HealthTips } from "@/components/health-tips";

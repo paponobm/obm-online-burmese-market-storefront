@@ -15,10 +15,6 @@ export function importCountry(product: PublicProduct): string | null {
 // (quiz results, combo builder picker, recently viewed, health tips) that
 // also wants the country-of-origin badge and the richer SVG placeholder art
 // — the homepage/flash-deal grids keep using the plainer ProductCard.
-// Dropped from Relief Care's own version: the variant price-range/picker
-// branch — this storefront's quick-view modal and add-to-cart don't support
-// picking a variant yet, so a product with variants just shows its base
-// price and adds its base line, same as any other product.
 export function ProductDealCard({ product, list }: { product: PublicProduct; list?: PublicProduct[] }) {
   const discount =
     product.compareAtPrice && product.compareAtPrice > product.price
@@ -49,13 +45,24 @@ export function ProductDealCard({ product, list }: { product: PublicProduct; lis
         {product.slogan && <p className="mb-3 line-clamp-1 text-xs text-muted">{product.slogan}</p>}
 
         <div className="mt-auto flex items-baseline gap-2">
-          <b className="font-display text-lg font-bold text-amber">{formatTaka(product.price)}</b>
-          {product.compareAtPrice && product.compareAtPrice > product.price && (
-            <s className="font-sans text-xs text-muted">{formatTaka(product.compareAtPrice)}</s>
+          {product.hasVariants ? (
+            <b className="font-display text-lg font-bold text-amber">
+              {formatTaka(product.minPrice ?? product.price)}
+              {product.maxPrice !== undefined && product.maxPrice !== product.minPrice
+                ? `–${formatTaka(product.maxPrice)}`
+                : ""}
+            </b>
+          ) : (
+            <>
+              <b className="font-display text-lg font-bold text-amber">{formatTaka(product.price)}</b>
+              {product.compareAtPrice && product.compareAtPrice > product.price && (
+                <s className="font-sans text-xs text-muted">{formatTaka(product.compareAtPrice)}</s>
+              )}
+            </>
           )}
         </div>
 
-        <MiniAddToCart product={product} />
+        <MiniAddToCart product={product} list={list} />
       </div>
     </div>
   );

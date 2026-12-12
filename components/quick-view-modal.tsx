@@ -18,6 +18,15 @@ export function QuickViewModal() {
   // browsing — null whenever the trigger that opened this didn't pass one
   // (or only had one item), which just hides the arrows.
   const [list, setList] = useState<PublicProduct[] | null>(null);
+  // Which variant is currently picked — reset below whenever `product`
+  // changes (a fresh open, or stepping ‹ › to a sibling product), defaulting
+  // to the admin's isDefault pick (else the first one) same as the full
+  // product page's own AddToCart.
+  const [variantId, setVariantId] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    const vs = product?.hasVariants ? product.variants ?? [] : [];
+    setVariantId(vs.find((v) => v.isDefault)?.id ?? vs[0]?.id);
+  }, [product]);
   // Tracks whether this open modal has pushed its own history entry, so the
   // phone's hardware/gesture back button closes the modal instead of
   // leaving the page underneath it.
@@ -108,10 +117,11 @@ export function QuickViewModal() {
     setProduct(next);
   }
 
-  const discount =
-    product.compareAtPrice && product.compareAtPrice > product.price
-      ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
-      : 0;
+  const variants = product.hasVariants ? product.variants ?? [] : [];
+  const selected = variants.find((v) => v.id === variantId) ?? null;
+  const price = selected?.price ?? product.price;
+  const compareAtPrice = selected ? selected.compareAtPrice : product.compareAtPrice;
+  const discount = compareAtPrice && compareAtPrice > price ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100) : 0;
 
   return (
     <div
@@ -185,10 +195,10 @@ export function QuickViewModal() {
             <h2 className="text-xl font-bold leading-tight text-ink">{product.name}</h2>
 
             <div className="flex items-baseline gap-2">
-              <b className="text-xl text-amber">{formatTaka(product.price)}</b>
+              <b className="text-xl text-amber">{formatTaka(price)}</b>
               {discount > 0 && (
                 <>
-                  <s className="text-sm text-muted">{formatTaka(product.compareAtPrice!)}</s>
+                  <s className="text-sm text-muted">{formatTaka(compareAtPrice!)}</s>
                   <span className="rounded-md bg-amber/10 px-2 py-0.5 text-xs font-semibold text-amber">
                     {discount}% ছাড়
                   </span>
@@ -196,9 +206,26 @@ export function QuickViewModal() {
               )}
             </div>
 
+            {variants.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {variants.map((v) => (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => setVariantId(v.id)}
+                    className={`rounded-lg border px-3.5 py-2 text-sm font-semibold ${
+                      v.id === variantId ? "border-amber bg-amber text-white" : "border-line text-ink"
+                    }`}
+                  >
+                    {v.label ?? "ভ্যারিয়েন্ট"}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {product.description && <p className="line-clamp-3 text-sm text-muted">{product.description}</p>}
 
-            <MiniAddToCart product={product} />
+            <MiniAddToCart product={product} variant={selected} />
 
             <Link
               href={`/product/${product.slug}`}

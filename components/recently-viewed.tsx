@@ -24,13 +24,24 @@ function RecentlyViewedCard({ product, list }: { product: PublicProduct; list?: 
         </ProductLink>
 
         <div className="flex items-baseline gap-2">
-          <b className="font-display text-base font-bold text-amber">{formatTaka(product.price)}</b>
-          {product.compareAtPrice && product.compareAtPrice > product.price && (
-            <s className="font-sans text-xs text-muted">{formatTaka(product.compareAtPrice)}</s>
+          {product.hasVariants ? (
+            <b className="font-display text-base font-bold text-amber">
+              {formatTaka(product.minPrice ?? product.price)}
+              {product.maxPrice !== undefined && product.maxPrice !== product.minPrice
+                ? `–${formatTaka(product.maxPrice)}`
+                : ""}
+            </b>
+          ) : (
+            <>
+              <b className="font-display text-base font-bold text-amber">{formatTaka(product.price)}</b>
+              {product.compareAtPrice && product.compareAtPrice > product.price && (
+                <s className="font-sans text-xs text-muted">{formatTaka(product.compareAtPrice)}</s>
+              )}
+            </>
           )}
         </div>
 
-        <MiniAddToCart product={product} />
+        <MiniAddToCart product={product} list={list} />
       </div>
     </div>
   );

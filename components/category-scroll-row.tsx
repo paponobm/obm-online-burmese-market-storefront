@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type TouchEvent as ReactTouchEvent } from "react";
 import type { PublicCategory } from "@/lib/store";
 
 const GAP = 12;
@@ -105,6 +105,31 @@ export function CategoryScrollRow({ categories }: { categories: PublicCategory[]
     window.addEventListener("mouseup", onMouseUp);
   }
 
+  // Same drag-to-slide mechanics as onMouseDown above, just driven by touch
+  // points instead of the mouse — phones have no mouse events at all.
+  function onTouchStart(e: ReactTouchEvent) {
+    if (count <= 1 || !step) return;
+    draggingRef.current = true;
+    pausedRef.current = true;
+    const startX = e.touches[0].pageX;
+
+    function onTouchMove(ev: TouchEvent) {
+      setDragPx(startX - ev.touches[0].pageX);
+    }
+    function onTouchEnd(ev: TouchEvent) {
+      draggingRef.current = false;
+      pausedRef.current = false;
+      const endX = ev.changedTouches[0].pageX;
+      const movedBy = Math.round((startX - endX) / step);
+      setDragPx(0);
+      if (movedBy !== 0) setIndex((i) => Math.max(0, i + movedBy));
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+    }
+    window.addEventListener("touchmove", onTouchMove);
+    window.addEventListener("touchend", onTouchEnd);
+  }
+
   if (count === 0) {
     return <p className="text-sm text-muted">এখনো কোনো ক্যাটাগরি যোগ করা হয়নি।</p>;
   }
@@ -112,6 +137,7 @@ export function CategoryScrollRow({ categories }: { categories: PublicCategory[]
   return (
     <div
       onMouseDown={onMouseDown}
+      onTouchStart={onTouchStart}
       onMouseEnter={() => (pausedRef.current = true)}
       onMouseLeave={() => (pausedRef.current = false)}
       className="overflow-hidden lg:cursor-grab active:lg:cursor-grabbing"

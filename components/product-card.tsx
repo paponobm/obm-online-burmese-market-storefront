@@ -34,13 +34,24 @@ export function ProductCard({ product, list }: { product: PublicProduct; list?: 
           {product.name}
         </ProductLink>
         <div className="flex items-baseline gap-2">
-          <span className="text-lg font-bold text-amber">{formatTaka(product.price)}</span>
-          {product.compareAtPrice && product.compareAtPrice > product.price && (
-            <span className="text-xs text-muted line-through">{formatTaka(product.compareAtPrice)}</span>
+          {product.hasVariants ? (
+            <span className="text-lg font-bold text-amber">
+              {formatTaka(product.minPrice ?? product.price)}
+              {product.maxPrice !== undefined && product.maxPrice !== product.minPrice
+                ? `–${formatTaka(product.maxPrice)}`
+                : ""}
+            </span>
+          ) : (
+            <>
+              <span className="text-lg font-bold text-amber">{formatTaka(product.price)}</span>
+              {product.compareAtPrice && product.compareAtPrice > product.price && (
+                <span className="text-xs text-muted line-through">{formatTaka(product.compareAtPrice)}</span>
+              )}
+            </>
           )}
         </div>
         <div className="mt-auto pt-1">
-          <MiniAddToCart product={product} />
+          <MiniAddToCart product={product} list={list} />
         </div>
       </div>
     </div>

@@ -67,7 +67,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
           ) : (
             <div className="flex flex-col gap-3">
               {items.map((item) => (
-                <div key={item.productId} className="flex gap-2.5">
+                <div key={`${item.productId}-${item.variantId ?? ""}`} className="flex gap-2.5">
                   <span className="relative block h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-leaf-soft">
                     {item.image ? (
                       // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded product image
@@ -80,12 +80,13 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                   </span>
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink">{item.name}</span>
+                    {item.variantLabel && <span className="text-xs text-muted">{item.variantLabel}</span>}
                     <div className="flex items-center justify-between gap-2">
                       <b className="num font-display text-sm font-bold text-amber">{formatTaka(item.price)}</b>
                       <div className="flex items-center gap-1 rounded-full border border-line">
                         <button
                           type="button"
-                          onClick={() => setQuantity(item.productId, item.quantity - 1)}
+                          onClick={() => setQuantity(item.productId, item.quantity - 1, item.variantId)}
                           className="grid h-7 w-7 place-items-center text-ink"
                           aria-label="কমান"
                         >
@@ -94,7 +95,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                         <span className="num w-5 text-center text-sm font-semibold text-ink">{item.quantity}</span>
                         <button
                           type="button"
-                          onClick={() => setQuantity(item.productId, item.quantity + 1)}
+                          onClick={() => setQuantity(item.productId, item.quantity + 1, item.variantId)}
                           className="grid h-7 w-7 place-items-center text-ink"
                           aria-label="বাড়ান"
                         >
@@ -105,7 +106,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                   </div>
                   <button
                     type="button"
-                    onClick={() => remove(item.productId)}
+                    onClick={() => remove(item.productId, item.variantId)}
                     aria-label="বাদ দিন"
                     className="grid h-7 w-7 shrink-0 place-items-center self-start text-muted"
                   >

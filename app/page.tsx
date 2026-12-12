@@ -24,7 +24,7 @@ export default async function HomePage() {
   const [categories, channel, all, flashSale, productSections, reviews, healthTips] = await Promise.all([
     getCategories(),
     getChannelConfig().catch(() => null),
-    getProducts({ limit: 20 }),
+    getProducts({ limit: 10 }),
     getFlashSale().catch(() => ({ enabled: false, endsAt: null, items: [] })),
     getProductSections().catch(() => ({ sections: [] })),
     getReviews().catch(() => []),

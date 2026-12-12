@@ -79,7 +79,7 @@ export function MiniAddToCart({
             1,
           );
         }}
-        className="flex h-11 w-full items-center justify-center rounded-lg bg-amber text-center text-sm font-semibold text-white"
+        className="flex h-11 w-full items-center justify-center rounded-lg bg-amber text-center text-base font-semibold text-white"
       >
         + কার্টে যোগ করুন
       </button>

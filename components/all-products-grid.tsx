@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ProductDealCard } from "./product-deal-card";
 import { getProducts, type PublicProduct } from "@/lib/store";
+import { bn } from "@/lib/bn-digits";
 
 // Widest grid breakpoint (xl:grid-cols-5 below) — rows are only ever shown
 // once full, so a dangling 2-of-5 row never appears. Narrower breakpoints
@@ -60,7 +61,7 @@ export function AllProductsGrid({
           disabled={loading}
           className="mt-5 block w-full rounded-xl border border-leaf py-3 text-center text-sm font-sans font-semibold text-leaf disabled:opacity-60"
         >
-          {loading ? "লোড হচ্ছে…" : `পরের ${PAGE_SIZE}টি পণ্য দেখুন →`}
+          {loading ? "লোড হচ্ছে…" : `পরের ${bn(PAGE_SIZE)}টি পণ্য দেখুন →`}
         </button>
       )}
     </div>

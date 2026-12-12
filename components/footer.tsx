@@ -1,0 +1,104 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { STORE_ADDRESS, STORE_HOURS, STORE_NAME, type SocialLink } from "@/lib/store";
+import { PLATFORM_META, PlatformIcon } from "./side-menu";
+
+export function Footer({
+  customerCarePhone,
+  socialLinks,
+}: {
+  customerCarePhone: string | null;
+  socialLinks: SocialLink[];
+}) {
+  // Checkout's own delivery-info/order-summary cards already fill the page
+  // — the footer's address/links block underneath just adds scroll without
+  // helping someone mid-checkout.
+  const pathname = usePathname();
+  const [copied, setCopied] = useState(false);
+
+  async function copyPhone() {
+    if (!customerCarePhone) return;
+    try {
+      await navigator.clipboard.writeText(customerCarePhone);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // Clipboard API unavailable — nothing to fall back to here.
+    }
+  }
+
+  if (pathname === "/checkout") return null;
+
+  return (
+    <footer className="mt-5 border-t border-line bg-footer-dark">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-10 text-sm sm:grid-cols-3 xl:px-8">
+        <div className="flex flex-col gap-2">
+          <b className="font-display text-2xl font-bold text-amber">{STORE_NAME}</b>
+          <p className="text-white">
+            বার্মিজ খাবার, আচার ও হোম মেইড পণ্য এক জায়গায়। পণ্য হাতে পেয়ে টাকা দিন, সারা বাংলাদেশে হোম ডেলিভারি।
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <b className="font-display text-2xl font-bold text-amber">যোগাযোগ</b>
+          {customerCarePhone && (
+            <div className="flex flex-col gap-1.5">
+              <small className="text-xs text-white/60">কল বা হোয়াটসঅ্যাপ</small>
+              <div className="flex items-center gap-2">
+                <b className="font-display text-xl text-white">{customerCarePhone}</b>
+                <button
+                  type="button"
+                  onClick={copyPhone}
+                  className="shrink-0 rounded-full border border-white/30 px-3 py-1 text-xs font-semibold text-white hover:bg-white/10"
+                >
+                  {copied ? "কপি হয়েছে" : "কপি"}
+                </button>
+              </div>
+            </div>
+          )}
+          <span className="text-white">
+            প্রতিদিন {STORE_HOURS} · {STORE_ADDRESS}
+          </span>
+          {socialLinks.length > 0 && (
+            <div className="mt-1 flex flex-wrap gap-2">
+              {socialLinks.map((s, i) => (
+                <a
+                  key={i}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/10"
+                >
+                  <PlatformIcon platform={s.platform} />
+                  {PLATFORM_META[s.platform].label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <b className="font-display text-2xl font-bold text-amber">তথ্য</b>
+          <Link href="/track" className="text-white hover:text-amber">
+            অর্ডার ট্র্যাক করুন
+          </Link>
+          <Link href="/policy" className="text-white hover:text-amber">
+            ডেলিভারি ও রিটার্ন নীতি
+          </Link>
+          <Link href="/quiz" className="text-white hover:text-amber">
+            কোন পণ্য নেবেন?
+          </Link>
+          <Link href="/#health-tips" className="text-white hover:text-amber">
+            স্বাস্থ্য টিপস
+          </Link>
+        </div>
+      </div>
+      <div className="border-t border-line px-4 py-4 text-center text-xs text-white xl:px-8">
+        © {new Date().getFullYear()} {STORE_NAME}
+      </div>
+    </footer>
+  );
+}

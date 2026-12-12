@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProduct, formatTaka } from "@/lib/store";
-import { AddToCart } from "@/components/add-to-cart";
+import { BundleWith } from "@/components/bundle-with";
+import { ProductDetailGrid } from "@/components/product-detail-grid";
+import { Reviews } from "@/components/reviews";
 import { TrackView } from "@/components/track-view";
+import { getChannelConfig, getProduct, getProducts, getReviews } from "@/lib/store";
+import { importCountry } from "@/components/product-deal-card";
 import { absoluteUrl, stripHtml } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const product = await getProduct(params.slug).catch(() => null);
   if (!product) return {};
 
   const title = product.seoTitle || product.name;
-  const description =
-    product.seoDescription || (product.description ? stripHtml(product.description) : undefined);
+  const description = product.seoDescription || (product.description ? stripHtml(product.description) : undefined);
   const url = absoluteUrl(`/product/${product.slug}`);
   const image = product.thumbnailUrl ?? undefined;
 
@@ -46,6 +44,35 @@ export default async function ProductPage({ params }: { params: { slug: string }
   const product = await getProduct(params.slug).catch(() => null);
   if (!product) notFound();
 
+  // `category` is only the admin's "primary" pick and can be null even when
+  // the product is tagged via the multi-category picker — `categories`
+  // always has the full set, so this is the one name that's actually safe
+  // to show/key off of.
+  const category = product.category ?? product.categories?.[0] ?? null;
+
+  // "এর সাথে মানানসই" — other products from this same category, since this
+  // channel has no admin-curated symptom/complement map the way Relief Care
+  // does; real catalog data either way, just a simpler pairing rule.
+  const related = category
+    ? await getProducts({ categoryId: category.id, limit: 10 })
+        .then((r) => r.items.filter((p) => p.slug !== product.slug).slice(0, 3))
+        .catch(() => [])
+    : [];
+
+  const reviews = await getReviews()
+    .then((all) => all.filter((r) => r.product?.slug === product.slug))
+    .catch(() => []);
+
+  const discount =
+    product.compareAtPrice && product.compareAtPrice > product.price
+      ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
+      : 0;
+  const origin = importCountry(product);
+  // Same request the root layout already makes for the footer/side menu/
+  // floating widget — Next.js dedupes identical fetches within one render,
+  // so this doesn't cost a second network round trip.
+  const channel = await getChannelConfig().catch(() => null);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -58,64 +85,22 @@ export default async function ProductPage({ params }: { params: { slug: string }
       "@type": "Offer",
       priceCurrency: "BDT",
       price: product.price,
-      availability: product.inStock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
+      availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       url: absoluteUrl(`/product/${product.slug}`),
     },
   };
 
   return (
-    <div className="grid gap-8 md:grid-cols-2">
+    <div className="flex flex-col gap-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <TrackView productId={product.productId} />
-      <div>
-        <div className="overflow-hidden rounded-lg bg-white">
-          {product.thumbnailUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded product image
-            <img src={product.thumbnailUrl} alt={product.name} className="w-full object-contain" />
-          ) : (
-            <div className="flex aspect-square items-center justify-center text-6xl text-gray-300">
-              {product.name.charAt(0)}
-            </div>
-          )}
-        </div>
-        {product.images.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {product.images.map((url) => (
-              <div
-                key={url}
-                className={`h-16 w-16 overflow-hidden rounded-md border-2 bg-white ${
-                  url === product.thumbnailUrl ? "border-amber" : "border-transparent"
-                }`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded product image */}
-                <img src={url} alt={product.name} className="h-full w-full object-cover" />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-      <div className="space-y-4">
-        <h1 className="text-2xl font-bold text-gray-900">{product.name}</h1>
-        <div className="flex items-baseline gap-3">
-          <span className="text-2xl font-bold text-amber">{formatTaka(product.price)}</span>
-          {product.compareAtPrice && product.compareAtPrice > product.price && (
-            <span className="text-gray-400 line-through">{formatTaka(product.compareAtPrice)}</span>
-          )}
-        </div>
-        {product.description && (
-          <div
-            className="rich-content text-sm text-gray-700"
-            dangerouslySetInnerHTML={{ __html: product.description }}
-          />
-        )}
-        <AddToCart product={product} />
-        <div className="space-y-1 border-t pt-4 text-sm text-gray-600">
-          {product.category && <p>Category: {product.category.name}</p>}
-          {product.brand && <p>Brand: {product.brand.name}</p>}
-        </div>
-      </div>
+      <TrackView slug={product.slug} productId={product.productId} />
+      <ProductDetailGrid product={product} category={category} origin={origin} discount={discount} customerCarePhone={channel?.customerCarePhone ?? null} />
+
+      <BundleWith product={product} related={related} />
+
+      {product.description && <div className="rich-content font-sans text-sm text-ink" dangerouslySetInnerHTML={{ __html: product.description }} />}
+
+      <Reviews reviews={reviews} />
     </div>
   );
 }

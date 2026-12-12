@@ -17,6 +17,11 @@ const config: Config = {
         surface: "var(--surface)",
         line: "var(--line)",
         danger: { DEFAULT: "var(--danger)", soft: "var(--danger-soft)" },
+        // Fixed (not a --var) — the footer should always render dark
+        // regardless of the light/dark toggle, same as Relief Care's own
+        // "custom-dark-green". `bg-ink` broke this: --ink flips to a near-
+        // white text color in dark mode, which turned the footer white.
+        "footer-dark": "#241512",
       },
       fontFamily: {
         display: ["'Baloo Da 2'", "'Hind Siliguri'", "system-ui", "sans-serif"],

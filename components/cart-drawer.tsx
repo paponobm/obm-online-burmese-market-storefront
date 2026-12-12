@@ -1,39 +1,59 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import { formatTaka } from "@/lib/store";
 
 // The header's cart button opens this slide-over panel instead of jumping
 // straight to /checkout — same "navbar → drawer" flow as Relief Care's own
-// CartDrawer, trimmed to what this channel actually has today (no variants,
-// no cart-suggestions row, no spend-more rewards yet — those come back once
+// CartDrawer, trimmed to what this channel actually has today (no
+// cart-suggestions row, no spend-more rewards yet — those come back once
 // their own admin config exists for this channel).
 export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { items, subtotal, setQuantity, remove } = useCart();
   const router = useRouter();
+  // Lets any component (ComboBuilder's/QuizFlow's "এখনই কিনুন") open this
+  // drawer without needing a prop path back up to Header, which owns `open`
+  // for the normal cart-button click — fired via a plain window event
+  // instead, same idiom as the quick-view modal's own event.
+  const [eventOpen, setEventOpen] = useState(false);
+  const isOpen = open || eventOpen;
+
+  useEffect(() => {
+    function onOpenCart() {
+      setEventOpen(true);
+    }
+    window.addEventListener("obm-open-cart", onOpenCart);
+    return () => window.removeEventListener("obm-open-cart", onOpenCart);
+  }, []);
+
+  function close() {
+    setEventOpen(false);
+    onClose();
+  }
 
   function goToCheckout() {
-    onClose();
+    close();
     router.push("/checkout");
   }
 
   return (
     <>
       <div
-        onClick={onClose}
+        onClick={close}
         aria-hidden
-        className={`fixed inset-0 z-[70] bg-black/50 transition-opacity ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-[70] bg-black/50 transition-opacity ${isOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
       <aside
         aria-label="কার্ট"
-        className={`fixed right-0 top-0 z-[80] flex h-full w-[min(380px,92%)] flex-col bg-surface shadow-2xl transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`fixed right-0 top-0 z-[80] flex h-full w-[min(380px,92%)] flex-col bg-surface shadow-2xl transition-transform duration-300 ease-out ${isOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3.5">
           <b className="font-display text-lg text-ink">আপনার কার্ট</b>
           <button
             type="button"
-            onClick={onClose}
+            onClick={close}
             aria-label="কার্ট বন্ধ করুন"
             className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-bg text-lg text-ink"
           >

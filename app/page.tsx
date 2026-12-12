@@ -1,42 +1,51 @@
-import { getCategories, getChannelConfig, getFlashSale, getProducts } from "@/lib/store";
-import { ProductCard } from "@/components/product-card";
+import Link from "next/link";
+import {
+  getCategories,
+  getChannelConfig,
+  getFlashSale,
+  getHealthTips,
+  getProducts,
+  getProductSections,
+  getReviews,
+  STORE_NAME,
+} from "@/lib/store";
 import { HeroBanner } from "@/components/hero-banner";
 import { FlashDeal } from "@/components/flash-deal";
+import { ProductSections } from "@/components/product-sections";
 import { CategoryScrollRow } from "@/components/category-scroll-row";
+import { ComboBanner } from "@/components/combo-banner";
+import { HelpCards } from "@/components/help-cards";
+import { AllProductsGrid } from "@/components/all-products-grid";
+import { Reviews } from "@/components/reviews";
+import { HealthTips } from "@/components/health-tips";
+import { BrandsSection } from "@/components/brands-section";
+import { RecentlyViewed } from "@/components/recently-viewed";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [categories, channel, offers, all, flashSale] = await Promise.all([
+  const [categories, channel, all, flashSale, productSections, reviews, healthTips] = await Promise.all([
     getCategories(),
-    getChannelConfig().catch(() => ({
-      name: "",
-      logoUrl: null,
-      heroCoupon: null,
-      heroSlides: [],
-      heroBannerEnabled: true,
-      trustBadges: [],
-    })),
-    getProducts({ featured: true, limit: 6 }),
-    getProducts({ limit: 24 }),
+    getChannelConfig().catch(() => null),
+    getProducts({ limit: 20 }),
     getFlashSale().catch(() => ({ enabled: false, endsAt: null, items: [] })),
+    getProductSections().catch(() => ({ sections: [] })),
+    getReviews().catch(() => []),
+    getHealthTips().catch(() => []),
   ]);
 
   return (
     <div className="space-y-10">
-      {(channel.heroBannerEnabled ?? true) && (
+      {(channel?.heroBannerEnabled ?? true) && (
         <HeroBanner
           defaultTitle=""
           defaultDescription=""
-          defaultCoupon={channel.heroCoupon ?? null}
-          slides={channel.heroSlides ?? []}
+          defaultCoupon={channel?.heroCoupon ?? null}
+          slides={channel?.heroSlides ?? []}
         />
       )}
 
-      <section >
-        {/* <div className="mb-5 flex items-baseline justify-between">
-          <h2 className="font-bold text-2xl">ক্যাটাগরি</h2>
-        </div> */}
+      <section>
         {/* Capped to 10 — phones (grid-cols-4) show only the first 8 as 2
             rows; sm (grid-cols-5) reveals all 10 across 2 rows. lg+ switches
             to a continuously auto-sliding, click-and-drag-scrollable single
@@ -47,31 +56,35 @@ export default async function HomePage() {
 
       <FlashDeal config={flashSale} />
 
+      <ProductSections sections={productSections.sections} />
+
+      {/* <ComboBanner configs={channel?.comboBanners ?? []} /> */}
+
+      {/* <HelpCards storeName={channel?.name ?? STORE_NAME} customerCarePhone={channel?.customerCarePhone ?? null} /> */}
+
       <section>
-        <h2 className="mb-4 text-2xl font-bold text-red-600">Offer Products</h2>
-        {offers.items.length === 0 ? (
-          <p className="text-sm text-gray-500">No offer products yet.</p>
+        <div className="mb-3 flex items-baseline justify-between">
+          <h2 className="font-display text-2xl font-bold">
+            সকল <span className="text-amber">পণ্য</span>
+          </h2>
+          <Link href="/products" className="font-semibold text-amber">
+            সব পণ্য দেখুন →
+          </Link>
+        </div>
+        {all.items.length === 0 ? (
+          <p className="text-muted">এখনো কোনো পণ্য যোগ করা হয়নি।</p>
         ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
-            {offers.items.map((p) => (
-              <ProductCard key={p.productId} product={p} list={offers.items} />
-            ))}
-          </div>
+          <AllProductsGrid initialItems={all.items} initialTotal={all.total} initialPage={all.page} />
         )}
       </section>
 
-      <section>
-        <h2 className="mb-4 text-2xl font-bold text-gray-900">All Products</h2>
-        {all.items.length === 0 ? (
-          <p className="text-sm text-gray-500">No products yet.</p>
-        ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-            {all.items.map((p) => (
-              <ProductCard key={p.productId} product={p} list={all.items} />
-            ))}
-          </div>
-        )}
-      </section>
+      <Reviews reviews={reviews} />
+
+      <HealthTips tips={healthTips} />
+
+      <BrandsSection brands={channel?.brands ?? []} />
+
+      <RecentlyViewed />
     </div>
   );
 }

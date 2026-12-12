@@ -6,6 +6,9 @@ import { Header } from "@/components/header";
 import { TrustStrip } from "@/components/trust-strip";
 import { QuickViewModal } from "@/components/quick-view-modal";
 import { RouteTracker } from "@/components/route-tracker";
+import { Footer } from "@/components/footer";
+import { ToastHost } from "@/components/toast-host";
+import { WhatsappWidget } from "@/components/whatsapp-widget";
 import { getCategories, getChannelConfig, STORE_NAME } from "@/lib/store";
 import { SITE_URL } from "@/lib/seo";
 
@@ -39,6 +42,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     heroSlides: [],
     heroBannerEnabled: true,
     trustBadges: [],
+    comboBanners: [],
+    customerCarePhone: null,
+    socialLinks: [],
+    minimumOrderAmount: null,
+    spendingRewards: [],
+    quantityDiscounts: [],
+    deliveryCharge: null,
+    coupons: [],
+    brands: [],
+    googleAnalyticsId: null,
+    metaPixelId: null,
+    googleTagManagerId: null,
+    googleSiteVerification: null,
   }));
   const categories = await getCategories().catch(() => []);
 
@@ -49,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="flex min-h-screen flex-col bg-bg text-ink antialiased">
         <ThemeProvider>
-          <CartProvider>
+          <CartProvider quantityDiscounts={channel.quantityDiscounts}>
             <div className="border-b border-line bg-bg py-1.5">
               <div className="mx-auto max-w-7xl px-4 xl:px-8">
                 <TrustStrip badges={channel.trustBadges} />
@@ -57,7 +73,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
             <Header channel={channel} categories={categories} />
             <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 xl:px-8">{children}</main>
+            <Footer customerCarePhone={channel.customerCarePhone} socialLinks={channel.socialLinks} />
             <QuickViewModal />
+            <ToastHost />
+            <WhatsappWidget storeName={channel.name} logoUrl={channel.logoUrl} customerCarePhone={channel.customerCarePhone} />
             <RouteTracker />
           </CartProvider>
         </ThemeProvider>

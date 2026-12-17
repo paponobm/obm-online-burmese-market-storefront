@@ -30,9 +30,9 @@ export function ProductDetailGrid({
       <ProductGallery product={product} categoryName={category?.name ?? null} discount={discount} activeImage={variantImage} />
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-2">
-          {category && <span className="w-fit rounded-md bg-leaf-soft px-2 py-0.5 text-sm font-semibold text-leaf-deep">{category.name}</span>}
+          {category && <span className="w-fit rounded-md bg-amber/10 px-2 py-0.5 text-sm font-semibold text-amber">{category.name}</span>}
           {origin && (
-            <span className="inline-flex w-fit items-center gap-1 rounded-md bg-leaf-soft px-2 py-0.5 text-sm font-semibold text-leaf-deep">
+            <span className="inline-flex w-fit items-center gap-1 rounded-md bg-amber/10 px-2 py-0.5 text-sm font-semibold text-amber">
               <CountryFlag country={origin} />
               {origin}-এ তৈরি
             </span>
@@ -48,7 +48,7 @@ export function ProductDetailGrid({
             {discount > 0 && (
               <>
                 <s className="text-sm text-muted">{formatTaka(product.compareAtPrice!)}</s>
-                <span className="rounded-md bg-leaf-soft px-2 py-0.5 text-xs font-semibold text-leaf-deep">{discount}% ছাড়</span>
+                <span className="rounded-md bg-amber/10 px-2 py-0.5 text-xs font-semibold text-amber">{discount}% ছাড়</span>
               </>
             )}
           </div>

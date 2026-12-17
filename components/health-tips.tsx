@@ -66,7 +66,7 @@ export function HealthTips({ tips }: { tips: HealthTip[] }) {
             aria-label="পেছনে স্ক্রল করুন"
             disabled={!canScroll.left}
             onClick={() => scrollRef.current?.scrollPrev()}
-            className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface text-amber transition-colors hover:bg-leaf-soft disabled:pointer-events-none disabled:opacity-30"
+            className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface text-amber transition-colors hover:bg-amber/10 disabled:pointer-events-none disabled:opacity-30"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 18l-6-6 6-6" />
@@ -77,7 +77,7 @@ export function HealthTips({ tips }: { tips: HealthTip[] }) {
             aria-label="সামনে স্ক্রল করুন"
             disabled={!canScroll.right}
             onClick={() => scrollRef.current?.scrollNext()}
-            className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface text-amber transition-colors hover:bg-leaf-soft disabled:pointer-events-none disabled:opacity-30"
+            className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface text-amber transition-colors hover:bg-amber/10 disabled:pointer-events-none disabled:opacity-30"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 18l6-6-6-6" />

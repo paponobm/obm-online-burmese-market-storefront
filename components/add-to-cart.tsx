@@ -92,7 +92,7 @@ export function AddToCart({
             {discount > 0 && (
               <>
                 <s className="text-sm text-muted">{formatTaka(compareAtPrice!)}</s>
-                <span className="rounded-md bg-leaf-soft px-2 py-0.5 text-xs font-semibold text-leaf-deep">{discount}% ছাড়</span>
+                <span className="rounded-md bg-amber/10 px-2 py-0.5 text-xs font-semibold text-amber">{discount}% ছাড়</span>
               </>
             )}
           </div>
@@ -105,7 +105,7 @@ export function AddToCart({
                   setVariantId(v.id);
                   setPicked(true);
                 }}
-                className={`rounded-lg border px-3.5 py-2 text-sm font-semibold ${v.id === variantId ? "border-leaf bg-leaf text-white" : "border-line text-ink"}`}
+                className={`rounded-lg border px-3.5 py-2 text-sm font-semibold ${v.id === variantId ? "border-amber bg-amber text-white" : "border-line text-ink"}`}
               >
                 {v.label ?? "ভ্যারিয়েন্ট"}
               </button>
@@ -126,7 +126,7 @@ export function AddToCart({
                 key={n}
                 type="button"
                 onClick={() => setQty(n)}
-                className={`rounded-xl border bg-leaf-soft py-2.5 text-center ${qty === n ? "border-leaf" : "border-line"}`}
+                className={`rounded-xl border bg-amber/10 py-2.5 text-center ${qty === n ? "border-amber" : "border-line"}`}
               >
                 <span className="block text-sm font-bold text-ink">
                   {n}টি {formatTaka(total)}
@@ -149,7 +149,7 @@ export function AddToCart({
       </ul>
 
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={handleAdd} className="rounded-xl border border-leaf py-3 font-semibold text-leaf-deep">
+        <button type="button" onClick={handleAdd} className="rounded-xl border border-amber py-3 font-semibold text-amber">
           {added ? "কার্টে যোগ হয়েছে" : "কার্টে যোগ করুন"}
         </button>
         <button type="button" onClick={handleBuyNow} className="rounded-xl bg-amber py-3 font-semibold text-white">
@@ -168,7 +168,7 @@ export function AddToCart({
               rel: "noopener noreferrer",
             }
           : {})}
-        className="flex items-center justify-center gap-2 rounded-xl border border-leaf py-2.5 text-sm font-semibold text-leaf-deep"
+        className="flex items-center justify-center gap-2 rounded-xl border border-amber py-2.5 text-sm font-semibold text-amber"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.76.46 3.48 1.34 5l-1.42 5.18 5.3-1.39a9.96 9.96 0 0 0 4.78 1.22h.01c5.52 0 10-4.48 10-10s-4.49-10.01-10.01-10.01zm0 18.17h-.01a8.14 8.14 0 0 1-4.15-1.14l-.3-.18-3.08.81.83-3-.2-.31a8.16 8.16 0 0 1-1.26-4.35c0-4.51 3.67-8.18 8.19-8.18 2.19 0 4.24.85 5.79 2.4a8.13 8.13 0 0 1 2.4 5.79c0 4.52-3.68 8.16-8.21 8.16zm4.48-6.12c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.13-.17.25-.64.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.03-.38-1.97-1.21-.73-.65-1.22-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.47-.01-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.25 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.11-.23-.17-.48-.29z" />

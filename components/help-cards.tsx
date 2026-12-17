@@ -19,9 +19,9 @@ export function HelpCards({ storeName, customerCarePhone }: { storeName: string;
       <button
         type="button"
         onClick={() => setQuizOpen(true)}
-        className="flex items-center gap-3 rounded-[20px] border-[1.5px] border-leaf bg-leaf-soft p-[18px] text-left"
+        className="flex items-center gap-3 rounded-[20px] border-[1.5px] border-amber bg-amber/10 p-[18px] text-left"
       >
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-leaf text-white">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber text-white">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />
             <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7" />
@@ -29,10 +29,10 @@ export function HelpCards({ storeName, customerCarePhone }: { storeName: string;
           </svg>
         </span>
         <span className="min-w-0 flex-1">
-          <b className="font-display block text-xl text-leaf-deep">কোনটা নেবেন বুঝছেন না?</b>
+          <b className="font-display block text-xl text-amber">কোনটা নেবেন বুঝছেন না?</b>
           <span className="mt-0.5 flex items-center justify-between gap-2">
             <span className="text-sm text-muted">কিছু প্রশ্নের উত্তর দিন, আমরা ঠিক পণ্যটা খুঁজে দেব</span>
-            <span className="shrink-0 whitespace-nowrap text-sm font-semibold text-leaf-deep">শুরু করুন →</span>
+            <span className="shrink-0 whitespace-nowrap text-sm font-semibold text-amber">শুরু করুন →</span>
           </span>
         </span>
       </button>

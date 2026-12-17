@@ -62,7 +62,7 @@ export function CategoryListing({
             href="/products"
             data-active={!activeCategoryId ? "true" : undefined}
             className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium ${
-              !activeCategoryId ? "border-leaf bg-leaf text-white" : "border-line text-ink"
+              !activeCategoryId ? "border-amber bg-amber text-white" : "border-line text-ink"
             }`}
           >
             সব পণ্য
@@ -73,7 +73,7 @@ export function CategoryListing({
               href={`/category/${c.slug}`}
               data-active={activeCategoryId === c.id ? "true" : undefined}
               className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium ${
-                activeCategoryId === c.id ? "border-leaf bg-leaf text-white" : "border-line text-ink"
+                activeCategoryId === c.id ? "border-amber bg-amber text-white" : "border-line text-ink"
               }`}
             >
               {c.name}

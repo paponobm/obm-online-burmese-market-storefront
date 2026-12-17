@@ -62,7 +62,7 @@ export default async function HealthTipPage({ params }: { params: { index: strin
           <ol className="mt-5 flex flex-col gap-3">
             {tip.points.map((point, i) => (
               <li key={i} className="flex items-start gap-3">
-                <span className="num grid h-7 w-7 shrink-0 place-items-center rounded-full bg-leaf-soft text-sm font-bold text-leaf-deep">
+                <span className="num grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber/10 text-sm font-bold text-amber">
                   {i + 1}
                 </span>
                 <span className="pt-0.5 text-ink">{point}</span>
@@ -71,7 +71,7 @@ export default async function HealthTipPage({ params }: { params: { index: strin
           </ol>
         )}
 
-        <p className="mt-5 rounded-lg bg-leaf-soft p-3 text-xs text-ink">
+        <p className="mt-5 rounded-lg bg-amber/10 p-3 text-xs text-ink">
           এই লেখা সাধারণ তথ্যের জন্য, চিকিৎসকের পরামর্শের বিকল্প নয়।
         </p>
       </div>

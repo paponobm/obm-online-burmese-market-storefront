@@ -103,7 +103,7 @@ export function PriceRangeSlider({
           onClick={() => {
             window.location.href = buildHref(minVal, maxVal);
           }}
-          className="shrink-0 rounded-full border border-leaf bg-leaf px-4 py-1.5 text-sm font-medium text-white"
+          className="shrink-0 rounded-full border border-amber bg-amber px-4 py-1.5 text-sm font-medium text-white"
         >
           ফিল্টার
         </button>

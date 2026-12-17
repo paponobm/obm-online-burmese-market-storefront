@@ -78,7 +78,7 @@ export function FilterDrawer({
             type="button"
             onClick={() => setOpen((v) => !v)}
             className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium ${
-              active ? "border-leaf bg-leaf text-white" : "border-line text-ink"
+              active ? "border-amber bg-amber text-white" : "border-line text-ink"
             }`}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">

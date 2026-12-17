@@ -347,7 +347,7 @@ export function ComboBuilder({
             {parsedTiers.map((t, i) => {
               const reached = subtotal >= t.amount;
               return (
-                <div key={i} className={`flex flex-col gap-1 rounded-xl border p-3 ${reached ? "border-leaf bg-leaf-soft" : "border-line bg-surface"}`}>
+                <div key={i} className={`flex flex-col gap-1 rounded-xl border p-3 ${reached ? "border-amber bg-amber/10" : "border-line bg-surface"}`}>
                   <span className="text-sm text-muted">ধাপ {i + 1}</span>
                   <b className="font-display text-2xl text-ink">{formatTaka(t.amount)}+</b>
                   <ul className="flex flex-col text-sm text-muted">
@@ -355,7 +355,7 @@ export function ComboBuilder({
                       <li key={li}>{line}</li>
                     ))}
                   </ul>
-                  {reached && <span className="text-sm font-semibold text-leaf-deep">✓ পাচ্ছেন</span>}
+                  {reached && <span className="text-sm font-semibold text-amber">✓ পাচ্ছেন</span>}
                 </div>
               );
             })}
@@ -379,7 +379,7 @@ export function ComboBuilder({
         </div>
 
         {movable.length > 0 && (
-          <button type="button" onClick={moveFromCart} className="w-full rounded-xl border border-dashed border-leaf bg-leaf-soft py-2.5 text-base font-semibold text-leaf-deep">
+          <button type="button" onClick={moveFromCart} className="w-full rounded-xl border border-dashed border-amber bg-amber/10 py-2.5 text-base font-semibold text-amber">
             কার্টে থাকা {movable.length}টি পণ্য কম্বোতে নিন →
           </button>
         )}
@@ -428,13 +428,13 @@ export function ComboBuilder({
               const key = `${e.productId}:${e.variantId ?? ""}`;
               return (
                 <div key={key} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-2">
-                  <Link href={`/product/${e.slug}`} className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-leaf-soft">
+                  <Link href={`/product/${e.slug}`} className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-amber/10">
                     <ProductArt name={e.name} categoryName={e.categoryName} thumbnailUrl={e.imageUrl} />
                   </Link>
                   <Link href={`/product/${e.slug}`} className="min-w-0 flex-1">
                     <b className="line-clamp-2 block text-base font-semibold leading-snug text-ink">
                       {e.name}
-                      {e.variantLabel && <span className="text-leaf-deep"> ({e.variantLabel})</span>}
+                      {e.variantLabel && <span className="text-amber"> ({e.variantLabel})</span>}
                     </b>
                     {(e.origin || e.slogan) && (
                       <small className="block truncate text-sm text-muted">
@@ -454,17 +454,17 @@ export function ComboBuilder({
                     </span>
                   </Link>
                   {line ? (
-                    <div className="flex shrink-0 items-center overflow-hidden rounded-lg border border-leaf">
-                      <button type="button" onClick={() => dec(e.productId, e.variantId)} className="h-9 w-9 bg-leaf-soft text-base font-bold text-leaf-deep" aria-label="কমান">
+                    <div className="flex shrink-0 items-center overflow-hidden rounded-lg border border-amber">
+                      <button type="button" onClick={() => dec(e.productId, e.variantId)} className="h-9 w-9 bg-amber/10 text-base font-bold text-amber" aria-label="কমান">
                         −
                       </button>
                       <span className="w-7 text-center text-base font-semibold">{line.quantity}</span>
-                      <button type="button" onClick={() => inc(e)} className="h-9 w-9 bg-leaf-soft text-base font-bold text-leaf-deep" aria-label="বাড়ান">
+                      <button type="button" onClick={() => inc(e)} className="h-9 w-9 bg-amber/10 text-base font-bold text-amber" aria-label="বাড়ান">
                         +
                       </button>
                     </div>
                   ) : (
-                    <button type="button" onClick={() => inc(e)} aria-label={`${e.name} কম্বোতে যোগ করুন`} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-leaf text-xl font-bold text-leaf">
+                    <button type="button" onClick={() => inc(e)} aria-label={`${e.name} কম্বোতে যোগ করুন`} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-amber text-xl font-bold text-amber">
                       +
                     </button>
                   )}
@@ -481,11 +481,11 @@ export function ComboBuilder({
             {maxAmount > 0 && (
               <div className="relative">
                 <div className="relative h-1.5 rounded-full bg-line">
-                  <div className="h-full rounded-full bg-gradient-to-r from-leaf to-amber" style={{ width: `${Math.min(100, (subtotal / maxAmount) * 100)}%` }} />
+                  <div className="h-full rounded-full bg-amber" style={{ width: `${Math.min(100, (subtotal / maxAmount) * 100)}%` }} />
                   {parsedTiers.map((t, i) => (
                     <span
                       key={i}
-                      className={`absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 ${subtotal >= t.amount ? "border-leaf bg-leaf" : "border-line bg-surface"}`}
+                      className={`absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 ${subtotal >= t.amount ? "border-amber bg-amber" : "border-line bg-surface"}`}
                       style={{ left: `${Math.min(100, (t.amount / maxAmount) * 100)}%` }}
                     />
                   ))}

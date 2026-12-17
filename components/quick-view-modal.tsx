@@ -147,12 +147,12 @@ export function QuickViewModal() {
 
         <div className="sm:flex sm:gap-6">
           <div className="relative mb-3 sm:mb-0 sm:w-80 sm:flex-shrink-0">
-            <div className="relative mx-auto aspect-square w-full max-w-[220px] overflow-hidden rounded-xl bg-leaf-soft sm:mx-0 sm:max-w-none">
+            <div className="relative mx-auto aspect-square w-full max-w-[220px] overflow-hidden rounded-xl bg-amber/10 sm:mx-0 sm:max-w-none">
               {product.thumbnailUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded product image
                 <img src={product.thumbnailUrl} alt={product.name} className="absolute inset-0 h-full w-full object-cover" />
               ) : (
-                <div className="flex h-full items-center justify-center text-4xl font-bold text-leaf">
+                <div className="flex h-full items-center justify-center text-4xl font-bold text-amber">
                   {product.name.charAt(0)}
                 </div>
               )}
@@ -165,7 +165,7 @@ export function QuickViewModal() {
                   goTo(index - 1);
                 }}
                 aria-label="আগের পণ্য"
-                className="absolute bottom-3 left-0 z-10 grid h-9 w-9 place-items-center rounded-full bg-leaf text-xl text-white shadow-lg sm:fixed sm:bottom-auto sm:left-4 sm:top-1/2 sm:z-[96] sm:h-10 sm:w-10 sm:-translate-y-1/2"
+                className="absolute bottom-3 left-0 z-10 grid h-9 w-9 place-items-center rounded-full bg-amber text-xl text-white shadow-lg sm:fixed sm:bottom-auto sm:left-4 sm:top-1/2 sm:z-[96] sm:h-10 sm:w-10 sm:-translate-y-1/2"
               >
                 ‹
               </button>
@@ -178,7 +178,7 @@ export function QuickViewModal() {
                   goTo(index + 1);
                 }}
                 aria-label="পরের পণ্য"
-                className="absolute bottom-3 right-0 z-10 grid h-9 w-9 place-items-center rounded-full bg-leaf text-xl text-white shadow-lg sm:fixed sm:bottom-auto sm:right-4 sm:top-1/2 sm:z-[96] sm:h-10 sm:w-10 sm:-translate-y-1/2"
+                className="absolute bottom-3 right-0 z-10 grid h-9 w-9 place-items-center rounded-full bg-amber text-xl text-white shadow-lg sm:fixed sm:bottom-auto sm:right-4 sm:top-1/2 sm:z-[96] sm:h-10 sm:w-10 sm:-translate-y-1/2"
               >
                 ›
               </button>
@@ -187,7 +187,7 @@ export function QuickViewModal() {
 
           <div className="flex flex-col gap-3 sm:flex-1">
             {product.category && (
-              <span className="w-fit rounded-md bg-leaf-soft px-2 py-0.5 text-sm font-semibold text-leaf">
+              <span className="w-fit rounded-md bg-amber/10 px-2 py-0.5 text-sm font-semibold text-amber">
                 {product.category.name}
               </span>
             )}

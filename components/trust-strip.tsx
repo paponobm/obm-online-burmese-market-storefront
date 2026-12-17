@@ -71,7 +71,7 @@ export function TrustStrip({ badges }: { badges: TrustBadge[] }) {
             key={i}
             className="font-sans num inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink"
           >
-            <span className="text-leaf">{ICONS[badge.icon] ?? ICONS.shield}</span>
+            <span className="text-amber">{ICONS[badge.icon] ?? ICONS.shield}</span>
             {badge.text}
           </span>
         ))}

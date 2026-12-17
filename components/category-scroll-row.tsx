@@ -16,7 +16,7 @@ function CategoryTile({ c, className = "" }: { c: PublicCategory; className?: st
         // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded, not part of the Next.js image pipeline
         <img src={c.imageUrl} alt={c.name} className="aspect-square w-full object-cover" />
       ) : (
-        <span className="grid aspect-square w-full place-items-center bg-leaf-soft text-3xl font-bold text-leaf">
+        <span className="grid aspect-square w-full place-items-center bg-amber/10 text-3xl font-bold text-amber">
           {c.name.charAt(0)}
         </span>
       )}

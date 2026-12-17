@@ -23,7 +23,7 @@ export default async function PolicyPage() {
 
       {sections.map((section, i) => (
         <section key={i} className="flex flex-col gap-2">
-          <h2 className="font-display text-lg text-leaf-deep">{section.title}</h2>
+          <h2 className="font-display text-lg text-amber">{section.title}</h2>
           <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
             {section.points.map((point, j) => (
               <li key={j}>{point}</li>

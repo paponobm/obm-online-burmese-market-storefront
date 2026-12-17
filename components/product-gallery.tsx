@@ -33,7 +33,7 @@ export function ProductGallery({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-leaf-soft sm:aspect-square">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-amber/10 sm:aspect-square">
         {!product.hasVariants && discount > 0 && (
           <span className="absolute left-3 top-3 z-10 rounded-md bg-danger px-2 py-1 text-sm font-bold text-white">-{discount}%</span>
         )}
@@ -48,7 +48,7 @@ export function ProductGallery({
               onClick={() => setActive(url)}
               aria-label={product.name}
               aria-pressed={active === url}
-              className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-leaf-soft ${active === url ? "border-amber" : "border-transparent"}`}
+              className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-amber/10 ${active === url ? "border-amber" : "border-transparent"}`}
             >
               <ProductArt name={product.name} categoryName={categoryName} thumbnailUrl={url} className="absolute inset-0 h-full w-full object-cover" />
             </button>

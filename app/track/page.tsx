@@ -23,7 +23,7 @@ export default async function TrackPage() {
           href={`https://wa.me/${toWhatsappNumber(channel.customerCarePhone)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 block w-full rounded-xl bg-leaf py-3 text-center font-semibold text-white"
+          className="mt-4 block w-full rounded-xl bg-amber py-3 text-center font-semibold text-white"
         >
           অর্ডার সম্পর্কে জানতে হোয়াটসঅ্যাপে যোগাযোগ করুন
         </a>

@@ -82,10 +82,10 @@ export function RewardCelebration({ message }: { message: string }) {
         }}
       />
       <div
-        className="absolute left-1/2 top-1/2 w-[min(92%,420px)] rounded-xl border border-leaf bg-surface px-4 py-3 text-center shadow-2xl"
+        className="absolute left-1/2 top-1/2 w-[min(92%,420px)] rounded-xl border border-amber bg-surface px-4 py-3 text-center shadow-2xl"
         style={{ animation: "reward-celebration-pop 5s ease-in-out forwards" }}
       >
-        <p className="font-display text-base font-bold text-leaf-deep">🎉 {message}</p>
+        <p className="font-display text-base font-bold text-amber">🎉 {message}</p>
       </div>
     </div>
   );

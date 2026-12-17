@@ -100,10 +100,10 @@ export const ScrollRow = forwardRef<
           ref={barRef}
           onPointerDown={handleBarPointerDown}
           onPointerMove={handleBarPointerMove}
-          className="relative mx-1 mt-2 h-[5px] cursor-pointer touch-none overflow-hidden rounded-full bg-leaf-soft"
+          className="relative mx-1 mt-2 h-[5px] cursor-pointer touch-none overflow-hidden rounded-full bg-amber/10"
         >
           <div
-            className="absolute inset-y-0 rounded-full bg-gradient-to-r from-leaf to-leaf-deep"
+            className="absolute inset-y-0 rounded-full bg-amber"
             style={{ width: `${thumb.width}%`, left: `${thumb.left}%` }}
           />
         </div>

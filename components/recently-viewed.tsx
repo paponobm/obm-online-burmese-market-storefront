@@ -15,7 +15,7 @@ import { ScrollRow } from "./scroll-row";
 function RecentlyViewedCard({ product, list }: { product: PublicProduct; list?: PublicProduct[] }) {
   return (
     <div className="flex h-full w-full items-center gap-3 overflow-hidden rounded-card border border-line bg-surface p-2.5">
-      <ProductLink product={product} list={list} className="relative block h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-leaf-soft">
+      <ProductLink product={product} list={list} className="relative block h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-amber/10">
         <ProductArt name={product.name} categoryName={product.category?.name ?? null} thumbnailUrl={product.thumbnailUrl} />
       </ProductLink>
       <div className="flex min-w-0 flex-1 flex-col gap-1">

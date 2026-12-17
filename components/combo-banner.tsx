@@ -11,18 +11,18 @@ function ComboBannerCard({ config, index }: { config: ComboBannerConfig; index: 
       // represents — /combo reads this back to pick that banner's own
       // tiers, instead of always building from the first one.
       href={`/combo?combo=${index}`}
-      className="relative flex h-full flex-col gap-3 overflow-hidden rounded-[20px] border-[1.5px] border-leaf bg-leaf-soft p-[18px] text-left text-ink"
+      className="relative flex h-full flex-col gap-3 overflow-hidden rounded-[20px] border-[1.5px] border-amber bg-amber/10 p-[18px] text-left text-ink"
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute -bottom-[60px] -right-10 h-[170px] w-[170px] rounded-full border-[22px] border-leaf opacity-[0.18]"
+        className="pointer-events-none absolute -bottom-[60px] -right-10 h-[170px] w-[170px] rounded-full border-[22px] border-amber opacity-[0.18]"
       />
 
       <span className="relative flex flex-col gap-0.5">
         {config.newBadge && (
           <span className="w-fit rounded-md bg-danger px-2 py-0.5 text-[11px] font-bold tracking-wide text-white">নতুন</span>
         )}
-        <b className="font-display text-2xl leading-[1.15] text-leaf-deep">{config.title}</b>
+        <b className="font-display text-2xl leading-[1.15] text-amber">{config.title}</b>
         <span className="text-sm text-muted">{config.description}</span>
       </span>
 

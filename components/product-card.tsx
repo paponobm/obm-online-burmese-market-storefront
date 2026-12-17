@@ -10,7 +10,7 @@ export function ProductCard({ product, list }: { product: PublicProduct; list?: 
       : null;
   return (
     <div className="flex h-full w-full flex-col overflow-hidden rounded-card border border-line bg-surface">
-      <ProductLink product={product} list={list} className="relative block aspect-square w-full bg-leaf-soft">
+      <ProductLink product={product} list={list} className="relative block aspect-square w-full bg-amber/10">
         {discount !== null && (
           <span className="absolute left-2 top-2 z-10 rounded-md bg-danger px-1.5 py-0.5 text-xs font-bold text-white">
             -{discount}%
@@ -20,7 +20,7 @@ export function ProductCard({ product, list }: { product: PublicProduct; list?: 
           // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded product image
           <img src={product.thumbnailUrl} alt={product.name} className="absolute inset-0 h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full items-center justify-center text-4xl font-bold text-leaf">
+          <div className="flex h-full items-center justify-center text-4xl font-bold text-amber">
             {product.name.charAt(0)}
           </div>
         )}

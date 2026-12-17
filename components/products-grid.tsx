@@ -79,7 +79,7 @@ export function ProductsGrid({
             href={`https://wa.me/${toWhatsappNumber(customerCarePhone)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 block w-full rounded-xl border border-leaf py-3 text-center font-semibold text-leaf-deep"
+            className="mt-3 block w-full rounded-xl border border-amber py-3 text-center font-semibold text-amber"
           >
             অর্ডার করতে সমস্যা? হোয়াটসঅ্যাপে লিখুন
           </a>
@@ -111,7 +111,7 @@ export function ProductsGrid({
           type="button"
           onClick={loadMore}
           disabled={loading}
-          className="mt-5 block w-full rounded-xl border border-leaf py-3 text-center text-sm font-sans font-semibold text-leaf disabled:opacity-60"
+          className="mt-5 block w-full rounded-xl border border-amber py-3 text-center text-sm font-sans font-semibold text-amber disabled:opacity-60"
         >
           {loading ? "লোড হচ্ছে…" : `পরের ${PAGE_SIZE}টি পণ্য দেখুন →`}
         </button>

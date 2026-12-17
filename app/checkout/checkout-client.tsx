@@ -72,7 +72,7 @@ function OrderStatusTracker() {
           <div className="flex flex-col items-center gap-1.5">
             <div
               className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold ${
-                i === 0 ? "bg-leaf text-white" : "border-2 border-line bg-surface text-muted"
+                i === 0 ? "bg-amber text-white" : "border-2 border-line bg-surface text-muted"
               }`}
             >
               {i === 0 ? (
@@ -83,7 +83,7 @@ function OrderStatusTracker() {
                 <span className="num">{i + 1}</span>
               )}
             </div>
-            <span className={`w-20 text-center text-[11px] font-semibold ${i === 0 ? "text-leaf-deep" : "text-muted"}`}>
+            <span className={`w-20 text-center text-[11px] font-semibold ${i === 0 ? "text-amber" : "text-muted"}`}>
               {label}
             </span>
           </div>
@@ -548,7 +548,7 @@ export function CheckoutClient({
     return (
       <div className="mx-auto flex w-full flex-col gap-4">
         <div className="rounded-card bg-surface p-8 text-center">
-          <div className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-full bg-leaf text-white">
+          <div className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-full bg-amber text-white">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
               <path d="m5 12 5 5 9-10" />
             </svg>
@@ -563,7 +563,7 @@ export function CheckoutClient({
 
         {vipEarned && (
           <div className="rounded-card border border-line bg-surface p-4 sm:flex sm:items-stretch sm:gap-4">
-            <div className="flex min-w-[220px] shrink-0 flex-col justify-between rounded-xl bg-leaf-deep p-4 text-white">
+            <div className="flex min-w-[220px] shrink-0 flex-col justify-between rounded-xl bg-amber p-4 text-white">
               <div className="flex items-start justify-between">
                 <span className="text-sm font-semibold">{channel?.name ?? "VIP"}</span>
                 <span className="font-display text-lg font-bold text-amber">VIP</span>
@@ -593,13 +593,13 @@ export function CheckoutClient({
                   নতুন অফার ও ডিল সবার আগে জানবেন
                 </li>
               </ul>
-              <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border-2 border-dashed border-amber bg-leaf-soft px-3 py-2">
+              <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border-2 border-dashed border-amber bg-amber/10 px-3 py-2">
                 <div>
                   <p className="text-xs text-muted">আপনার VIP কুপন কোড</p>
                   <p className="num font-display text-lg font-bold text-amber">{vipEarned.code}</p>
                 </div>
                 {vipEarned.discountPercent > 0 && (
-                  <p className="num shrink-0 text-sm font-semibold text-leaf-deep">{vipEarned.discountPercent}% ছাড়</p>
+                  <p className="num shrink-0 text-sm font-semibold text-amber">{vipEarned.discountPercent}% ছাড়</p>
                 )}
               </div>
               <p className="mt-1.5 text-xs text-muted">পরের যেকোনো অর্ডারে একবার ব্যবহার করা যাবে।</p>
@@ -608,7 +608,7 @@ export function CheckoutClient({
         )}
 
         {(showUpsell || moreProducts.length > 0) && (
-          <div className="rounded-card border-2 border-dashed border-amber bg-leaf-soft p-4">
+          <div className="rounded-card border-2 border-dashed border-amber bg-amber/10 p-4">
             {showUpsell && upsell && (
               <>
                 <div className="flex items-start justify-between gap-3">
@@ -635,7 +635,7 @@ export function CheckoutClient({
                     const adding = addingUpsellId === p.productId;
                     return (
                       <div key={p.productId} className="w-32 shrink-0 rounded-xl border border-line bg-surface p-2.5">
-                        <div className="relative h-20 w-full overflow-hidden rounded-lg bg-leaf-soft">
+                        <div className="relative h-20 w-full overflow-hidden rounded-lg bg-amber/10">
                           <ProductArt
                             name={p.name}
                             categoryName={p.category?.name ?? null}
@@ -657,7 +657,7 @@ export function CheckoutClient({
                           disabled={added || adding}
                           onClick={() => addToSameParcel(p.productId)}
                           className={`num mt-1.5 w-full rounded-lg py-1.5 text-xs font-semibold disabled:opacity-70 ${
-                            added ? "bg-leaf-soft text-leaf-deep" : "bg-leaf text-white"
+                            added ? "bg-amber/10 text-amber" : "bg-amber text-white"
                           }`}
                         >
                           {added ? "✓ যোগ হয়েছে" : adding ? "যোগ হচ্ছে…" : "অর্ডারে যোগ করুন"}
@@ -677,7 +677,7 @@ export function CheckoutClient({
                     type="button"
                     onClick={() => setMoreCategoryId(null)}
                     className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium ${
-                      !moreCategoryId ? "border-leaf bg-leaf text-white" : "border-line text-ink"
+                      !moreCategoryId ? "border-amber bg-amber text-white" : "border-line text-ink"
                     }`}
                   >
                     সব পণ্য
@@ -688,7 +688,7 @@ export function CheckoutClient({
                       type="button"
                       onClick={() => setMoreCategoryId(c.id)}
                       className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium ${
-                        moreCategoryId === c.id ? "border-leaf bg-leaf text-white" : "border-line text-ink"
+                        moreCategoryId === c.id ? "border-amber bg-amber text-white" : "border-line text-ink"
                       }`}
                     >
                       {c.name}
@@ -698,7 +698,7 @@ export function CheckoutClient({
                 <div className="scrollbar-none mt-3 flex gap-3 overflow-x-auto pb-1">
                   {moreProducts.map((p) => (
                     <div key={p.productId} className="w-32 shrink-0 rounded-xl border border-line bg-surface p-2.5">
-                      <div className="relative h-20 w-full overflow-hidden rounded-lg bg-leaf-soft">
+                      <div className="relative h-20 w-full overflow-hidden rounded-lg bg-amber/10">
                         <ProductArt
                           name={p.name}
                           categoryName={p.category?.name ?? null}
@@ -746,7 +746,7 @@ export function CheckoutClient({
                     {i.variantLabel && <span className="text-muted"> · {i.variantLabel}</span>}
                     <span className="num text-muted"> × {i.quantity}</span>
                     {i.discountPercent ? (
-                      <span className="num text-leaf-deep"> (+{i.discountPercent}% ছাড়)</span>
+                      <span className="num text-amber"> (+{i.discountPercent}% ছাড়)</span>
                     ) : null}
                   </span>
                   <b className="num shrink-0 font-sans text-ink">{formatTaka(i.lineTotal)}</b>
@@ -777,9 +777,9 @@ export function CheckoutClient({
         )}
 
         {confirmQuizOpen && <QuizModal onClose={() => setConfirmQuizOpen(false)} />}
-        <div className="flex flex-col items-start justify-between gap-3 rounded-card bg-leaf-soft p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-3 rounded-card bg-amber/10 p-4 sm:flex-row sm:items-center">
           <div>
-            <p className="font-display text-base text-leaf-deep">কোনটা নেবেন বুঝছেন না?</p>
+            <p className="font-display text-base text-amber">কোনটা নেবেন বুঝছেন না?</p>
             <p className="mt-1 text-xs text-muted">
               সমস্যা লিখে দিন, আমাদের প্রতিনিধি কল করে সঠিক পণ্য বেছে দেবেন। কোনো চার্জ নেই।
             </p>
@@ -797,7 +797,7 @@ export function CheckoutClient({
                 href={`https://wa.me/${toWhatsappNumber(channel.customerCarePhone)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-leaf px-4 py-2 text-sm font-semibold text-leaf-deep"
+                className="rounded-xl border border-amber px-4 py-2 text-sm font-semibold text-amber"
               >
                 হোয়াটসঅ্যাপে লিখুন
               </a>
@@ -834,7 +834,7 @@ export function CheckoutClient({
   return (
     <div className="flex flex-col gap-3">
       {showCelebration && <RewardCelebration message={celebrationMessage} />}
-      <Link href="/products" className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-leaf">
+      <Link href="/products" className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-amber">
         ← কেনাকাটা চালিয়ে যান
       </Link>
 
@@ -855,7 +855,7 @@ export function CheckoutClient({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="নাম"
-              className="rounded-xl border border-line bg-bg px-3.5 py-2.5 text-ink outline-none focus:border-leaf"
+              className="rounded-xl border border-line bg-bg px-3.5 py-2.5 text-ink outline-none focus:border-amber"
             />
           </div>
           <div className="mb-3 flex flex-col gap-1">
@@ -867,7 +867,7 @@ export function CheckoutClient({
               onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 11))}
               inputMode="numeric"
               placeholder="ফোন নম্বর"
-              className="num rounded-xl border border-line bg-bg px-3.5 py-2.5 text-ink outline-none focus:border-leaf"
+              className="num rounded-xl border border-line bg-bg px-3.5 py-2.5 text-ink outline-none focus:border-amber"
             />
           </div>
           <div className="mb-3 flex flex-col gap-1">
@@ -879,7 +879,7 @@ export function CheckoutClient({
               onChange={(e) => setAddress(e.target.value)}
               rows={3}
               placeholder="বাসা/রোড, এলাকা, থানা, জেলা"
-              className="rounded-xl border border-line bg-bg px-3.5 py-2.5 text-ink outline-none focus:border-leaf"
+              className="rounded-xl border border-line bg-bg px-3.5 py-2.5 text-ink outline-none focus:border-amber"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -889,7 +889,7 @@ export function CheckoutClient({
               onChange={(e) => setNote(e.target.value)}
               rows={1}
               placeholder="যেমন: বিকেলে ডেলিভারি দিন"
-              className="rounded-xl border border-line bg-bg px-3.5 py-2.5 text-ink outline-none focus:border-leaf"
+              className="rounded-xl border border-line bg-bg px-3.5 py-2.5 text-ink outline-none focus:border-amber"
             />
           </div>
         </div>
@@ -901,7 +901,7 @@ export function CheckoutClient({
           ) : (
             <div className="mb-3 flex flex-col gap-3">
               {comboGroups.map((g) => (
-                <div key={g.groupId} className="rounded-xl border border-amber bg-leaf-soft p-3.5">
+                <div key={g.groupId} className="rounded-xl border border-amber bg-amber/10 p-3.5">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="rounded-full bg-amber px-2.5 py-1 text-xs font-bold text-white">নিজের কম্বো</span>
                     <span className="num text-xs text-muted font-sans">{g.groupItems.length}টি পণ্য</span>
@@ -913,14 +913,14 @@ export function CheckoutClient({
                   <div className="mb-2 flex flex-col gap-2.5 border-t border-amber pt-2.5">
                     {g.groupItems.map((i) => (
                       <div key={`${i.productId}:${i.variantId ?? ""}`} className="flex items-center gap-2.5">
-                        <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-leaf-soft">
+                        <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-amber/10">
                           <ProductArt
                             name={i.name}
                             categoryName={null}
                             thumbnailUrl={i.image}
                             className="absolute inset-0 h-full w-full object-cover"
                           />
-                          <span className="num absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-leaf px-1 text-[9px] font-bold text-white">
+                          <span className="num absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-amber px-1 text-[9px] font-bold text-white">
                             {i.quantity}
                           </span>
                         </div>
@@ -937,7 +937,7 @@ export function CheckoutClient({
                       </div>
                     ))}
                   </div>
-                  {g.badgeText && <p className="mb-1 font-sans text-xs font-semibold text-leaf-deep">✓ {g.badgeText}</p>}
+                  {g.badgeText && <p className="mb-1 font-sans text-xs font-semibold text-amber">✓ {g.badgeText}</p>}
                   {g.nextTier && (
                     <p className="mb-2 font-sans text-xs font-semibold text-amber">
                       <span className="num">আর {formatTaka(g.nextTier.amount - g.groupGross)}</span> যোগ করলে {g.nextTierText}!
@@ -966,14 +966,14 @@ export function CheckoutClient({
                 return (
                 <div key={`${i.productId}:${i.variantId ?? ""}`} className="flex items-center justify-between gap-3 text-sm">
                   <div className="flex min-w-0 gap-3">
-                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-leaf-soft">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-amber/10">
                       <ProductArt
                         name={i.name}
                         categoryName={null}
                         thumbnailUrl={i.image}
                         className="absolute inset-0 h-full w-full object-cover"
                       />
-                      <span className="num absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-leaf px-1 text-[10px] font-bold text-white">
+                      <span className="num absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-amber px-1 text-[10px] font-bold text-white">
                         {i.quantity}
                       </span>
                     </div>
@@ -1004,7 +1004,7 @@ export function CheckoutClient({
                             onClick={() =>
                               i.quantity <= 1 ? remove(i.productId, i.variantId) : setQuantity(i.productId, i.quantity - 1, i.variantId)
                             }
-                            className="flex h-6 w-6 items-center justify-center text-xs font-bold text-ink bg-leaf-soft"
+                            className="flex h-6 w-6 items-center justify-center text-xs font-bold text-ink bg-amber/10"
                             aria-label="কমান"
                           >
                             −
@@ -1013,7 +1013,7 @@ export function CheckoutClient({
                           <button
                             type="button"
                             onClick={() => setQuantity(i.productId, i.quantity + 1, i.variantId)}
-                            className="flex h-6 w-6 items-center justify-center text-xs font-bold text-leaf-deep bg-leaf-soft"
+                            className="flex h-6 w-6 items-center justify-center text-xs font-bold text-amber bg-amber/10"
                             aria-label="বাড়ান"
                           >
                             +
@@ -1030,7 +1030,7 @@ export function CheckoutClient({
           )}
 
           {addon && (
-            <label className="mb-3 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-amber bg-leaf-soft px-3.5 py-3">
+            <label className="mb-3 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-amber bg-amber/10 px-3.5 py-3">
               <input
                 type="checkbox"
                 checked={false}
@@ -1050,7 +1050,7 @@ export function CheckoutClient({
                 }}
                 className="h-4 w-4 shrink-0 accent-amber"
               />
-              <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-leaf-soft">
+              <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-amber/10">
                 <ProductArt
                   name={addon.name}
                   categoryName={addon.category?.name ?? null}
@@ -1067,7 +1067,7 @@ export function CheckoutClient({
           <button
             type="button"
             onClick={() => setShowCoupon((v) => !v)}
-            className="mb-3 flex w-full items-center justify-between text-sm font-semibold text-leaf"
+            className="mb-3 flex w-full items-center justify-between text-sm font-semibold text-amber"
           >
             আপনার কি কোনো কুপন, গিফট ভাউচার বা রেফারেল কোড আছে?
             <span className={`transition-transform ${showCoupon ? "rotate-180" : ""}`}>⌄</span>
@@ -1106,13 +1106,13 @@ export function CheckoutClient({
                       setCouponMsg("এই কুপন কোডটি সঠিক নয়");
                     }
                   }}
-                  className="rounded-xl bg-leaf px-4 font-semibold text-white"
+                  className="rounded-xl bg-amber px-4 font-semibold text-white"
                 >
                   প্রয়োগ
                 </button>
               </div>
               {couponMsg && (
-                <p className={`num mb-2 text-xs font-semibold ${appliedCoupon ? "text-leaf-deep" : "text-danger"}`}>{couponMsg}</p>
+                <p className={`num mb-2 text-xs font-semibold ${appliedCoupon ? "text-amber" : "text-danger"}`}>{couponMsg}</p>
               )}
             </>
           )}
@@ -1124,7 +1124,7 @@ export function CheckoutClient({
                 <button
                   type="button"
                   onClick={() => setShowBreakdown((v) => !v)}
-                  className="flex items-center gap-1 font-sans text-sm font-semibold text-leaf"
+                  className="flex items-center gap-1 font-sans text-sm font-semibold text-amber"
                 >
                   হিসাব দেখুন
                   <span className={`transition-transform ${showBreakdown ? "rotate-180" : ""}`}>⌄</span>
@@ -1138,8 +1138,8 @@ export function CheckoutClient({
             {showBreakdown && (
               <div className="mb-3 flex flex-col gap-1 rounded-lg bg-bg p-3">
                 <div className="num flex items-center justify-between text-sm">
-                  <span className="font-semibold text-leaf">পণ্যের মূল দাম</span>
-                  <span className="font-sans font-semibold text-leaf">{formatTaka(grossTotal)}</span>
+                  <span className="font-semibold text-amber">পণ্যের মূল দাম</span>
+                  <span className="font-sans font-semibold text-amber">{formatTaka(grossTotal)}</span>
                 </div>
                 {itemSavings > 0 && (
                   <div className="num flex items-center justify-between text-sm text-danger">
@@ -1161,7 +1161,7 @@ export function CheckoutClient({
                 )}
                 {showDeliveryLine && (
                   <div className="num flex items-center justify-between text-sm">
-                    <span className="font-semibold text-leaf">ডেলিভারি চার্জ</span>
+                    <span className="font-semibold text-amber">ডেলিভারি চার্জ</span>
                     <span className="font-sans font-semibold text-ink">
                       {deliveryCharge > 0 ? formatTaka(deliveryCharge) : `${formatTaka(channel?.deliveryCharge ?? 0)} (ফ্রি)`}
                     </span>
@@ -1172,7 +1172,7 @@ export function CheckoutClient({
           </div>
 
           {vipTierReached && (
-            <p className="flex items-center justify-between gap-2 rounded-lg bg-leaf px-3 py-2 text-sm font-semibold text-white">
+            <p className="flex items-center justify-between gap-2 rounded-lg bg-amber px-3 py-2 text-sm font-semibold text-white">
               <span>এই অর্ডারে আপনি পাচ্ছেন</span>
               <span className="font-display">VIP কাস্টমার কার্ড</span>
             </p>
@@ -1180,7 +1180,7 @@ export function CheckoutClient({
 
           {totalSavings > 0 && (
             <p
-              className={`font-sans mb-0 rounded-lg border-2 border-leaf-soft px-3 py-2 text-center text-sm font-semibold text-leaf-deep ${vipTierReached ? "mt-2" : ""}`}
+              className={`font-sans mb-0 rounded-lg border-2 border-amber px-3 py-2 text-center text-sm font-semibold text-amber ${vipTierReached ? "mt-2" : ""}`}
             >
               এই অর্ডারে আপনি মোট <span className="text-xl">{formatTaka(totalSavings)}</span> সাশ্রয় করছেন
             </p>
@@ -1201,7 +1201,7 @@ export function CheckoutClient({
               href={`https://wa.me/${toWhatsappNumber(channel.customerCarePhone)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2.5 block w-full rounded-xl border border-leaf py-3 text-center font-semibold text-leaf-deep"
+              className="mt-2.5 block w-full rounded-xl border border-amber py-3 text-center font-semibold text-amber"
             >
               অর্ডার করতে সমস্যা? হোয়াটসঅ্যাপে লিখুন
             </a>
@@ -1215,7 +1215,7 @@ export function CheckoutClient({
               </svg>
               পেমেন্ট: ক্যাশ অন ডেলিভারি, পণ্য হাতে পেয়ে টাকা দিন।
             </p>
-            <Link href="/policy" className="mt-1 block text-center font-semibold text-leaf underline">
+            <Link href="/policy" className="mt-1 block text-center font-semibold text-amber underline">
               রিটার্ন নীতি
             </Link>
           </div>

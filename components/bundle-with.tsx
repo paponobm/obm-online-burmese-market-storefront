@@ -24,13 +24,13 @@ function BundleTile({
 }) {
   return (
     <label
-      className={`flex w-[108px] shrink-0 flex-col items-center gap-1.5 rounded-card border p-2.5 text-center ${checked ? "border-leaf bg-leaf-soft" : "border-line opacity-60"} ${disabled ? "" : "cursor-pointer"}`}
+      className={`flex w-[108px] shrink-0 flex-col items-center gap-1.5 rounded-card border p-2.5 text-center ${checked ? "border-amber bg-amber/10" : "border-line opacity-60"} ${disabled ? "" : "cursor-pointer"}`}
     >
-      <input type="checkbox" checked={checked} disabled={disabled} onChange={onToggle} className="h-4 w-4 accent-leaf" />
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={onToggle} className="h-4 w-4 accent-amber" />
       <div className="h-12 w-12 overflow-hidden rounded-lg bg-surface">
         <ProductArt name={name} categoryName={null} thumbnailUrl={image} className="h-full w-full object-cover" />
       </div>
-      {label && <span className="text-[10px] font-bold text-leaf-deep">{label}</span>}
+      {label && <span className="text-[10px] font-bold text-amber">{label}</span>}
       <span className="line-clamp-2 text-xs font-medium leading-snug text-ink">{name}</span>
       <b className="text-xs text-amber">{formatTaka(price)}</b>
     </label>

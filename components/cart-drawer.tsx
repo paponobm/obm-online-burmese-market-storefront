@@ -68,12 +68,12 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
             <div className="flex flex-col gap-3">
               {items.map((item) => (
                 <div key={`${item.productId}-${item.variantId ?? ""}`} className="flex gap-2.5">
-                  <span className="relative block h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-leaf-soft">
+                  <span className="relative block h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-amber/10">
                     {item.image ? (
                       // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded product image
                       <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
                     ) : (
-                      <span className="grid h-full w-full place-items-center text-lg font-bold text-leaf">
+                      <span className="grid h-full w-full place-items-center text-lg font-bold text-amber">
                         {item.name.charAt(0)}
                       </span>
                     )}
@@ -127,7 +127,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
             <button
               type="button"
               onClick={goToCheckout}
-              className="w-full rounded-full bg-leaf py-3 text-center text-sm font-semibold text-[var(--cta-text)]"
+              className="w-full rounded-full bg-amber py-3 text-center text-sm font-semibold text-[var(--cta-text)]"
             >
               চেকআউট করুন
             </button>

@@ -168,7 +168,7 @@ export function QuizFlow({ onFinish }: { onFinish?: () => void } = {}) {
                   type="button"
                   onClick={() => toggleProblem(key)}
                   aria-pressed={problems.includes(key)}
-                  className={`rounded-xl border p-3 text-left ${problems.includes(key) ? "border-amber bg-leaf-soft" : "border-line"}`}
+                  className={`rounded-xl border p-3 text-left ${problems.includes(key) ? "border-amber bg-amber/10" : "border-line"}`}
                 >
                   <b className="block text-sm text-ink">{q.label}</b>
                   <span className="text-xs text-muted">{q.description}</span>
@@ -206,7 +206,7 @@ export function QuizFlow({ onFinish }: { onFinish?: () => void } = {}) {
                         type="button"
                         onClick={() => toggleSub(key)}
                         aria-pressed={subs.includes(key)}
-                        className={`rounded-xl border p-3 text-left text-sm font-medium ${subs.includes(key) ? "border-amber bg-leaf-soft" : "border-line"}`}
+                        className={`rounded-xl border p-3 text-left text-sm font-medium ${subs.includes(key) ? "border-amber bg-amber/10" : "border-line"}`}
                       >
                         {sub.label}
                       </button>
@@ -247,7 +247,7 @@ export function QuizFlow({ onFinish }: { onFinish?: () => void } = {}) {
                         type="button"
                         onClick={() => toggle(subSubs, setSubSubs, subKey)}
                         aria-pressed={subSubs.includes(subKey)}
-                        className={`rounded-xl border p-3 text-left text-sm font-medium ${subSubs.includes(subKey) ? "border-amber bg-leaf-soft" : "border-line"}`}
+                        className={`rounded-xl border p-3 text-left text-sm font-medium ${subSubs.includes(subKey) ? "border-amber bg-amber/10" : "border-line"}`}
                       >
                         {subSub.label}
                       </button>
@@ -296,7 +296,7 @@ export function QuizFlow({ onFinish }: { onFinish?: () => void } = {}) {
                         <div className="truncate text-sm font-semibold text-ink">{p.name}</div>
                         <div className="text-xs text-amber">{formatTaka(p.price)}</div>
                       </div>
-                      <button type="button" onClick={() => addToCartFrom(p)} className="rounded-lg bg-leaf px-3 py-1.5 text-xs font-semibold text-white">
+                      <button type="button" onClick={() => addToCartFrom(p)} className="rounded-lg bg-amber px-3 py-1.5 text-xs font-semibold text-white">
                         {isInCart(p.productId) ? "কার্টে আছে" : "কার্টে নিন"}
                       </button>
                     </div>
@@ -306,7 +306,7 @@ export function QuizFlow({ onFinish }: { onFinish?: () => void } = {}) {
             </div>
           ))}
 
-          <p className="rounded-card bg-leaf-soft p-3 text-xs text-ink">
+          <p className="rounded-card bg-amber/10 p-3 text-xs text-ink">
             এই পরামর্শ সাধারণ তথ্যের ভিত্তিতে। সমস্যা গুরুতর হলে বা ২ সপ্তাহে না কমলে বিশেষজ্ঞের পরামর্শ নিন।
           </p>
           <div className="flex gap-2">

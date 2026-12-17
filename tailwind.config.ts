@@ -9,7 +9,6 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        leaf: { DEFAULT: "var(--leaf)", deep: "var(--leaf-deep)", soft: "var(--leaf-soft)" },
         amber: "var(--amber)",
         ink: "var(--ink)",
         muted: "var(--muted)",

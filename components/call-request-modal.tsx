@@ -77,7 +77,7 @@ export function CallRequestModal({
 
         {result ? (
           <div className="flex flex-col items-center gap-4 pt-2 text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-leaf text-white">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-amber text-white">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
@@ -87,9 +87,9 @@ export function CallRequestModal({
               <p className="mt-1 text-sm text-muted">আমাদের প্রতিনিধি শীঘ্রই {phone.trim()} নম্বরে কল করবেন।</p>
             </div>
 
-            <div className="w-full rounded-xl bg-leaf-soft p-4 text-center">
+            <div className="w-full rounded-xl bg-amber/10 p-4 text-center">
               <p className="text-xs text-muted">যে নম্বর থেকে কল আসবে, সেভ করে রাখুন</p>
-              <p className="mt-1 font-display text-2xl font-bold text-leaf-deep">
+              <p className="mt-1 font-display text-2xl font-bold text-amber">
                 {customerCarePhone || "01XXX-XXXXXX"}
               </p>
               <p className="mt-1 text-xs text-muted">{storeName}</p>
@@ -110,7 +110,7 @@ export function CallRequestModal({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-leaf py-2.5 text-sm font-semibold text-leaf-deep"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber py-2.5 text-sm font-semibold text-amber"
               >
                 অপেক্ষা না করে হোয়াটসঅ্যাপে লিখুন
               </a>
@@ -133,7 +133,7 @@ export function CallRequestModal({
             <div className="mb-4 grid grid-cols-3 gap-2 rounded-xl bg-bg p-3 text-center text-xs text-muted">
               {["সমস্যা লিখুন", "আমরা কল করব", "পছন্দ হলে অর্ডার"].map((step, i) => (
                 <div key={step}>
-                  <span className="mx-auto mb-1 flex h-6 w-6 items-center justify-center rounded-full bg-leaf text-xs font-bold text-white">
+                  <span className="mx-auto mb-1 flex h-6 w-6 items-center justify-center rounded-full bg-amber text-xs font-bold text-white">
                     {i + 1}
                   </span>
                   {step}
@@ -149,7 +149,7 @@ export function CallRequestModal({
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-ink outline-none focus:border-leaf"
+                  className="w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-ink outline-none focus:border-amber"
                 />
               </div>
               <div>
@@ -161,7 +161,7 @@ export function CallRequestModal({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 11))}
                   placeholder="01XXXXXXXXX"
-                  className="w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-ink outline-none focus:border-leaf"
+                  className="w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-ink outline-none focus:border-amber"
                 />
               </div>
               <div>
@@ -171,7 +171,7 @@ export function CallRequestModal({
                   rows={3}
                   value={problem}
                   onChange={(e) => setProblem(e.target.value)}
-                  className="w-full rounded-xl border border-leaf bg-bg px-3 py-2.5 text-ink outline-none focus:border-leaf"
+                  className="w-full rounded-xl border border-amber bg-bg px-3 py-2.5 text-ink outline-none focus:border-amber"
                 />
               </div>
 

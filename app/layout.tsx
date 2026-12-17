@@ -9,6 +9,7 @@ import { RouteTracker } from "@/components/route-tracker";
 import { Footer } from "@/components/footer";
 import { ToastHost } from "@/components/toast-host";
 import { WhatsappWidget } from "@/components/whatsapp-widget";
+import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { getCategories, getChannelConfig, STORE_NAME } from "@/lib/store";
 import { SITE_URL } from "@/lib/seo";
 
@@ -72,11 +73,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
             </div>
             <Header channel={channel} categories={categories} />
-            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 xl:px-8">{children}</main>
+            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 pb-20 sm:pb-6 xl:px-8">{children}</main>
             <Footer customerCarePhone={channel.customerCarePhone} socialLinks={channel.socialLinks} />
             <QuickViewModal />
             <ToastHost />
             <WhatsappWidget storeName={channel.name} logoUrl={channel.logoUrl} customerCarePhone={channel.customerCarePhone} />
+            <MobileBottomNav customerCarePhone={channel.customerCarePhone} />
             <RouteTracker />
           </CartProvider>
         </ThemeProvider>

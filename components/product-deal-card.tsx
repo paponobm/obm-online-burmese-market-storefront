@@ -24,7 +24,7 @@ export function ProductDealCard({ product, list }: { product: PublicProduct; lis
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden rounded-card border border-line bg-surface">
-      <ProductLink product={product} list={list} className="relative block aspect-square w-full bg-leaf-soft">
+      <ProductLink product={product} list={list} className="relative block aspect-square w-full bg-amber/10">
         {discount > 0 && (
           <span className="absolute left-2 top-2 z-10 rounded-md bg-danger px-1.5 py-0.5 text-xs font-bold text-white">
             -{discount}%

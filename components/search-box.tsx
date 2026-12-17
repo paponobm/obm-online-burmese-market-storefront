@@ -6,7 +6,7 @@ import { useState } from "react";
 // A plain submit-to-results search box — not Relief Care's live-dropdown
 // SearchBox (that one also matches against the symptom quiz, which this
 // channel doesn't have yet). Same destination pattern though: /products?search=.
-export function SearchBox() {
+export function SearchBox({ mobileOpen = true }: { mobileOpen?: boolean }) {
   const router = useRouter();
   const [q, setQ] = useState("");
 
@@ -19,7 +19,10 @@ export function SearchBox() {
   return (
     <form
       onSubmit={onSubmit}
-      className="order-3 min-w-0 basis-full lg:order-none lg:basis-auto lg:w-full lg:max-w-md"
+      // Below `lg` this only renders when the header's search icon has
+      // toggled it open; `lg:flex` always wins from `lg` up regardless (the
+      // permanent inline search bar, unchanged from before this toggle existed).
+      className={`${mobileOpen ? "flex" : "hidden"} order-3 min-w-0 basis-full lg:flex lg:order-none lg:basis-auto lg:w-full lg:max-w-md`}
     >
       <div className="relative">
         <svg

@@ -7,7 +7,7 @@ import type { Review } from "@/lib/store";
 // A handful of distinct avatar colors, picked deterministically from the
 // customer's name so the same person always gets the same color without
 // storing one.
-const AVATAR_COLORS = ["bg-leaf", "bg-amber", "bg-[#2F7FB8]", "bg-[#C2457A]", "bg-[#7A4FB5]"];
+const AVATAR_COLORS = ["bg-amber", "bg-amber", "bg-[#2F7FB8]", "bg-[#C2457A]", "bg-[#7A4FB5]"];
 function avatarColor(name: string): string {
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) % AVATAR_COLORS.length;
@@ -18,7 +18,7 @@ function ReviewCard({ review }: { review: Review }) {
   return (
     <div
       data-review-card
-      className="flex w-[260px] shrink-0 flex-col gap-2 rounded-card border-2 border-leaf bg-surface p-4 transition-transform duration-300 ease-out will-change-transform"
+      className="flex w-[260px] shrink-0 flex-col gap-2 rounded-card border-2 border-amber bg-surface p-4 transition-transform duration-300 ease-out will-change-transform"
     >
       <div className="flex items-center gap-2">
         <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${avatarColor(review.customerName)}`}>
@@ -35,7 +35,7 @@ function ReviewCard({ review }: { review: Review }) {
       </span>
       <p className="line-clamp-4 flex-1 text-sm text-muted">{review.text}</p>
       {review.product && (
-        <Link href={`/product/${review.product.slug}`} className="text-xs font-semibold text-leaf-deep">
+        <Link href={`/product/${review.product.slug}`} className="text-xs font-semibold text-amber">
           {review.product.name} →
         </Link>
       )}

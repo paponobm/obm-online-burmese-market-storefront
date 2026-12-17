@@ -52,10 +52,10 @@ export function WhatsappWidget({
   const waLink = (text?: string) => `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
   return (
-    <div ref={panelRef} className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-3">
+    <div ref={panelRef} className="fixed bottom-20 right-5 z-30 flex flex-col items-end gap-3 sm:bottom-5">
       {open && (
         <div className="w-[min(88vw,340px)] overflow-hidden rounded-2xl bg-surface shadow-xl ring-1 ring-black/5">
-          <div className="flex items-center gap-2.5 bg-leaf-deep px-4 py-3 text-white">
+          <div className="flex items-center gap-2.5 bg-amber px-4 py-3 text-white">
             <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-white/15">
               {logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element -- small fixed-size chat avatar
@@ -83,7 +83,7 @@ export function WhatsappWidget({
           </div>
 
           <div className="flex flex-col gap-3 p-3.5">
-            <p className="rounded-xl rounded-tl-sm bg-leaf-soft px-3.5 py-2.5 text-sm text-ink">
+            <p className="rounded-xl rounded-tl-sm bg-amber/10 px-3.5 py-2.5 text-sm text-ink">
               আসসালামু আলাইকুম! কোন সমস্যার জন্য পণ্য খুঁজছেন? নিচের যেকোনো একটা চাপুন, সরাসরি হোয়াটসঅ্যাপে কথা হবে।
             </p>
             <div className="flex flex-col gap-2">
@@ -93,7 +93,7 @@ export function WhatsappWidget({
                   href={waLink(text)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-leaf px-3.5 py-2 text-left text-sm font-medium text-leaf-deep hover:bg-leaf-soft"
+                  className="rounded-full border border-amber px-3.5 py-2 text-left text-sm font-medium text-amber hover:bg-amber/10"
                 >
                   {text}
                 </a>
@@ -109,7 +109,7 @@ export function WhatsappWidget({
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="উপরে যান"
-          className="grid h-12 w-12 place-items-center rounded-full bg-leaf-deep text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+          className="grid h-12 w-12 place-items-center rounded-full bg-amber text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M12 19V5M5 12l7-7 7 7" />

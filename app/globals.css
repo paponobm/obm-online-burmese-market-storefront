@@ -4,15 +4,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Same token shape as the other storefronts (obm-relief-care-bd-storefront)
-   — "leaf"/"amber" are just this design system's names for the primary and
-   accent roles, re-pointed here at Online Burmese Market's own red/orange
-   brand instead of Relief Care's green, so components can be ported between
-   storefronts without renaming any className. */
 :root {
-  --leaf: #b91c1c;
-  --leaf-deep: #7f1414;
-  --leaf-soft: #fbeaea;
   --amber: #f15a24;
   --bg: #faf7f5;
   --surface: #ffffff;
@@ -31,9 +23,6 @@
    theme; dark only ever applies once picked explicitly via the toggle below
    (see lib/theme.tsx), which is also what persists it in localStorage. */
 :root[data-theme="dark"] {
-  --leaf: #e35b5b;
-  --leaf-deep: #ff8a8a;
-  --leaf-soft: #3a1414;
   --amber: #ffa23a;
   --bg: #171010;
   --surface: #221816;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { STORE_HOURS, type ChannelConfig, type PublicCategory, type SocialPlatform } from "@/lib/store";
@@ -110,7 +110,7 @@ function CategoryIcon({ category }: { category: PublicCategory }) {
     return <img src={category.imageUrl} alt="" className="h-9 w-9 rounded-xl object-cover" />;
   }
   return (
-    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-leaf-soft text-sm font-bold text-leaf">
+    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber/10 text-sm font-bold text-amber">
       {category.name.charAt(0)}
     </span>
   );
@@ -125,16 +125,27 @@ export function SideMenu({
   onClose,
   channel,
   categories,
+  initialTab,
 }: {
   open: boolean;
   onClose: () => void;
   channel: ChannelConfig;
   categories: PublicCategory[];
+  // Lets a caller (e.g. the mobile bottom nav's "ক্যাটাগরি" button) force
+  // this menu open straight to a specific tab instead of always "মেনু".
+  initialTab?: "menu" | "categories";
 }) {
   const [tab, setTab] = useState<"menu" | "categories">("menu");
   const [copied, setCopied] = useState(false);
   const [callOpen, setCallOpen] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (open) setTab(initialTab ?? "menu");
+    // Only re-sync when the menu is (re)opened — switching tabs by hand
+    // afterward shouldn't get stomped by this on every `initialTab` change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   // Link's own hash-scroll only reliably happens on a fresh navigation —
   // clicking these while already on "/" (the common case, since this menu
@@ -221,8 +232,8 @@ export function SideMenu({
           {tab === "menu" ? (
             <div className="flex flex-col gap-3">
               {/* {combo && (
-                <Link href="/combo" onClick={onClose} className="flex flex-col gap-0.5 rounded-xl border border-leaf bg-leaf-soft px-3.5 py-3">
-                  <b className="font-display text-base text-leaf-deep">{combo.title}</b>
+                <Link href="/combo" onClick={onClose} className="flex flex-col gap-0.5 rounded-xl border border-amber bg-amber/10 px-3.5 py-3">
+                  <b className="font-display text-base text-amber">{combo.title}</b>
                   <span className="text-xs text-muted">{combo.description}</span>
                 </Link>
               )} */}
@@ -277,7 +288,7 @@ export function SideMenu({
               <h4 className="mt-1 text-xs font-semibold tracking-wide text-muted">তথ্য ও সহায়তা</h4>
               <div className="flex flex-col">
                 {/* <MenuRow
-                  iconBg="var(--leaf-soft)"
+                  iconBg="var(--amber)"
                   iconColor="var(--amber)"
                   icon={
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
@@ -292,8 +303,8 @@ export function SideMenu({
                   }}
                 />
                 <MenuRow
-                  iconBg="var(--leaf-soft)"
-                  iconColor="var(--leaf)"
+                  iconBg="var(--amber)"
+                  iconColor="var(--amber)"
                   icon={
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z" />
@@ -306,8 +317,8 @@ export function SideMenu({
                   onClick={onClose}
                 /> */}
                 <MenuRow
-                  iconBg="var(--leaf-soft)"
-                  iconColor="var(--leaf)"
+                  iconBg="var(--amber)"
+                  iconColor="#fff"
                   icon={
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
@@ -322,20 +333,20 @@ export function SideMenu({
               </div>
 
               {channel.customerCarePhone && (
-                <div className="mt-1 flex flex-col gap-1 rounded-2xl bg-leaf-soft p-3.5">
+                <div className="mt-1 flex flex-col gap-1 rounded-2xl bg-amber/10 p-3.5">
                   <small className="text-xs text-muted">কাস্টমার কেয়ার</small>
-                  <b className="font-display text-2xl text-leaf-deep">{channel.customerCarePhone}</b>
+                  <b className="font-display text-2xl text-amber">{channel.customerCarePhone}</b>
                   <small className="text-xs text-muted">প্রতিদিন {STORE_HOURS}</small>
                   <div className="mt-1 grid grid-cols-2 gap-2">
                     <a
                       href={`https://wa.me/${toWhatsappNumber(channel.customerCarePhone)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-lg border border-leaf py-2 text-center text-sm font-semibold text-leaf-deep"
+                      className="rounded-lg border border-amber py-2 text-center text-sm font-semibold text-amber"
                     >
                       হোয়াটসঅ্যাপ
                     </a>
-                    <button type="button" onClick={copyPhone} className="rounded-lg border border-leaf py-2 text-center text-sm font-semibold text-leaf-deep">
+                    <button type="button" onClick={copyPhone} className="rounded-lg border border-amber py-2 text-center text-sm font-semibold text-amber">
                       {copied ? "কপি হয়েছে" : "নম্বর কপি"}
                     </button>
                   </div>
